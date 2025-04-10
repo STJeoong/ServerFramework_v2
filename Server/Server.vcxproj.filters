@@ -9,12 +9,6 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="소스 파일\Map">
-      <UniqueIdentifier>{ce440743-ab95-427e-8c83-468a5faa3ff7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="소스 파일\Collision">
-      <UniqueIdentifier>{ff4e97e7-8d64-4a40-a8c4-916d7ce8913e}</UniqueIdentifier>
-    </Filter>
     <Filter Include="소스 파일\Object">
       <UniqueIdentifier>{754617c3-4b42-4d00-a4be-d0ef9f152bf2}</UniqueIdentifier>
     </Filter>
@@ -29,20 +23,11 @@
     <ClCompile Include="Handler.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="Map.cpp">
-      <Filter>소스 파일\Map</Filter>
-    </ClCompile>
-    <ClCompile Include="DynamicMapTree.cpp">
-      <Filter>소스 파일\Collision</Filter>
-    </ClCompile>
     <ClCompile Include="Object.cpp">
       <Filter>소스 파일\Object</Filter>
     </ClCompile>
     <ClCompile Include="Component.cpp">
       <Filter>소스 파일\Object</Filter>
-    </ClCompile>
-    <ClCompile Include="AABB.cpp">
-      <Filter>소스 파일\Collision</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -60,20 +45,11 @@
     <ClInclude Include="Enums.h">
       <Filter>소스 파일</Filter>
     </ClInclude>
-    <ClInclude Include="Map.h">
-      <Filter>소스 파일\Map</Filter>
-    </ClInclude>
-    <ClInclude Include="DynamicMapTree.h">
-      <Filter>소스 파일\Collision</Filter>
-    </ClInclude>
     <ClInclude Include="Object.h">
       <Filter>소스 파일\Object</Filter>
     </ClInclude>
     <ClInclude Include="Component.h">
       <Filter>소스 파일\Object</Filter>
-    </ClInclude>
-    <ClInclude Include="AABB.h">
-      <Filter>소스 파일\Collision</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

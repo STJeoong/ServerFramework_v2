@@ -9,12 +9,6 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="소스 파일\Navigation">
-      <UniqueIdentifier>{dd9faa30-0f2f-4064-ac77-3f59f024ea27}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="소스 파일\Math">
-      <UniqueIdentifier>{71196102-ebeb-4953-9a2d-59bde23c6739}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Session.h">
@@ -44,24 +38,6 @@
     <ClInclude Include="TJFStructs.h">
       <Filter>소스 파일</Filter>
     </ClInclude>
-    <ClInclude Include="Vec3.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="Mat3.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="Recast.h">
-      <Filter>소스 파일\Navigation</Filter>
-    </ClInclude>
-    <ClInclude Include="InputGeom.h">
-      <Filter>소스 파일\Navigation</Filter>
-    </ClInclude>
-    <ClInclude Include="Triangle.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="HeightField.h">
-      <Filter>소스 파일\Navigation</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TCPClient.cpp">
@@ -78,24 +54,6 @@
     </ClCompile>
     <ClCompile Include="EventContainer.cpp">
       <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="Vec3.cpp">
-      <Filter>소스 파일\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="Mat3.cpp">
-      <Filter>소스 파일\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="Recast.cpp">
-      <Filter>소스 파일\Navigation</Filter>
-    </ClCompile>
-    <ClCompile Include="InputGeom.cpp">
-      <Filter>소스 파일\Navigation</Filter>
-    </ClCompile>
-    <ClCompile Include="Triangle.cpp">
-      <Filter>소스 파일\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="HeightField.cpp">
-      <Filter>소스 파일\Navigation</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -140,12 +140,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="HeightField.h" />
-    <ClInclude Include="InputGeom.h" />
-    <ClInclude Include="Mat3.h" />
     <ClInclude Include="Network.h" />
     <ClInclude Include="I_EventHandler.h" />
-    <ClInclude Include="Recast.h" />
     <ClInclude Include="TJF.h" />
     <ClInclude Include="EventContainer.h" />
     <ClInclude Include="Session.h" />
@@ -153,21 +149,13 @@
     <ClInclude Include="TJFStructs.h" />
     <ClInclude Include="TCPClient.h" />
     <ClInclude Include="TCPServer.h" />
-    <ClInclude Include="Triangle.h" />
-    <ClInclude Include="Vec3.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="HeightField.cpp" />
-    <ClCompile Include="InputGeom.cpp" />
-    <ClCompile Include="Mat3.cpp" />
-    <ClCompile Include="Recast.cpp" />
     <ClCompile Include="TJF.cpp" />
     <ClCompile Include="EventContainer.cpp" />
     <ClCompile Include="Session.cpp" />
     <ClCompile Include="TCPClient.cpp" />
     <ClCompile Include="TCPServer.cpp" />
-    <ClCompile Include="Triangle.cpp" />
-    <ClCompile Include="Vec3.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
