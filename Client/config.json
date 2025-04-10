@@ -1,0 +1,9 @@
+{
+  "threadCnt": 4,
+  "client": {
+    "network": "client",
+    "ip": "127.0.0.1",
+    "port": 9090,
+    "maxSession": 1
+  }
+}

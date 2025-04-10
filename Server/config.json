@@ -1,0 +1,10 @@
+{
+  "threadCnt": 4,
+  "fps" : 30,
+  "server": {
+    "network": "server",
+    "ip": "127.0.0.1",
+    "port": 9090,
+    "maxSession": 10
+  }
+}
