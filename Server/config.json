@@ -1,5 +1,6 @@
 {
-  "threadCnt": 4,
+  "networkThreadCnt": 4,
+  "threadPoolCnt": 4,
   "fps" : 30,
   "server": {
     "network": "server",

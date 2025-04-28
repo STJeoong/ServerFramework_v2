@@ -5,14 +5,14 @@
 #include "Handler.h"
 #include "World.h"
 
-
 using json = nlohmann::json;
 int main()
 {
-	std::ifstream fstream("config.json");
+	/*std::ifstream fstream("config.json");
 	json j = json::parse(fstream);
 	NetworkConfig config = {};
-	int threadCnt = j["threadCnt"];
+	int networkThreadCnt = j["networkThreadCnt"];
+	int threadPoolCnt = j["threadPoolCnt"];
 	int fps = j["fps"];
 	j["server"].get_to(config);
 
@@ -21,7 +21,7 @@ int main()
 	TJFEvent evt = {};
 	evt.timerEvt = (int)TimerEvent::UPDATE_WORLD;
 	TJF::addEvent((int)NetworkID::SERVER, evt);
-	TJF::run(threadCnt);
+	TJF::run(networkThreadCnt, threadPoolCnt);*/
 
 	return 0;
 }

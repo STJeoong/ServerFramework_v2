@@ -14,8 +14,8 @@ public:
 	static void disconnect(int netId, int serial);
 	static void addEvent(int netId, TJFEvent evt);
 	static void addTimerEvent(int ms, int timerEvt);
-	static void postJob(std::function<void()>&& job);
-	static void postJobTimer(int ms, std::function<void(const boost::system::error_code&)>&& job);
-	static void run(int threadCnt);
+	static void postJob(std::function<void()> job);
+	static void postJobTimer(int ms, std::function<void(const boost::system::error_code&)> job);
+	static void run(int threadCnt, int threadPoolCnt);
 	static void terminate();
 };
