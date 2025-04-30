@@ -13,10 +13,11 @@ public:
 	const std::vector<float>& costs() const { return _costs; }
 	bool findPath(int startTri, const Vec3& start, int endTri, const Vec3& end, std::vector<Vec3>& path, std::vector<int>& pathTri);
 private:
-	void straighten(const std::vector<int>& pathTri, const Vec3& start, const Vec3& end, std::vector<Vec3>& path);
+	void ssfa(std::vector<Vec3>& path, const std::vector<int>& pathTri, const std::vector<std::pair<Vec3, Vec3>>& points, const Vec3& start, const Vec3& end);
 	void compress(std::vector<Vec3>& path, std::vector<int>& pathTri);
 	void makeWayPoint(std::vector<Vec3>& path, const LineSegment& line, std::span<const int> pathTri);
 	LineSegment calcBorder(const Triangle& a, const Triangle& b);
+	void calcLeftRight(const Triangle& a, const Triangle& b, Vec3& left, Vec3& right);
 	void connectTriangles();
 
 	std::vector<Vec3> _verts;

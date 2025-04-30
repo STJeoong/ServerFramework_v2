@@ -3,6 +3,7 @@
 #include <format>
 #include <span>
 #include "Structs.h"
+#include "Enums.h"
 
 
 #pragma region public
@@ -90,7 +91,15 @@ bool NavMesh::findPath(int startTri, const Vec3& start, int endTri, const Vec3& 
 	}
 	pathTri.push_back(startTri);
 	std::reverse(pathTri.begin(), pathTri.end());
-	this->straighten(pathTri, start, end, path);
+	std::vector<std::pair<Vec3, Vec3>> points;
+	for (int i = 0; i < pathTri.size() - 1; ++i)
+	{
+		Vec3 left, right;
+		this->calcLeftRight(_tris[pathTri[i]], _tris[pathTri[i + 1]], left, right);
+		points.push_back({ left,right });
+	}
+	points.push_back({ end, end });
+	this->ssfa(path, pathTri, points, start, end);
 	this->compress(path, pathTri);
 	return true;
 }
@@ -99,51 +108,60 @@ bool NavMesh::findPath(int startTri, const Vec3& start, int endTri, const Vec3& 
 
 
 #pragma region private
-void NavMesh::straighten(const std::vector<int>& pathTri, const Vec3& start, const Vec3& end, std::vector<Vec3>& path)
+void NavMesh::ssfa(std::vector<Vec3>& path, const std::vector<int>& pathTri, const std::vector<std::pair<Vec3, Vec3>>& points, const Vec3& start, const Vec3& end)
 {
-	int idx = 0; // 현재 waypoint가 있는 삼각형 인덱스
-	int size = pathTri.size();
 	path.push_back(start);
-	Vec3 current = start;
-	while (true)
+	Vec3 cur = start;
+	auto [left, right] = points[0];
+	int idx = 0, leftIdx = 0, rightIdx = 0;
+	for (int i = 1; i < points.size(); ++i)
 	{
-		LineSegment line(current, end);
-		bool outOfPath = false;
-		for (int j = idx; j < size - 1; ++j)
+		Vec3 normal = Vec3::cross(right - cur, left - cur);
+		auto [newLeft, newRight] = points[i];
+		Vec3 cnl = newLeft - cur;
+		Vec3 cnr = newRight - cur;
+		Vec3 cl = left - cur;
+		Vec3 cr = right - cur;
+		Vec3 cnrr = Vec3::cross(cnr, cr);
+		Vec3 cnll = Vec3::cross(cnl, cl);
+		Vec3 cnrl = Vec3::cross(cnr, cl);
+		Vec3 cnlr = Vec3::cross(cnl, cr);
+		bool leftChanged = false, rightChanged = false;
+		bool rightEq = (right - newRight).squaredLen() <= SQR_EPSILON;
+		bool leftEq = (left - newLeft).squaredLen() <= SQR_EPSILON;
+		if (rightEq || Vec3::dot(normal, cnrr) <= 0.0f)
 		{
-			const Triangle& ta = _tris[pathTri[j]];
-			const Triangle& tb = _tris[pathTri[j + 1]];
-			LineSegment border = this->calcBorder(ta, tb);
-			if (LineSegment::isParallel(line, border))
-			{
-				current = border.supportPoint(line.dir());
-				outOfPath = true;
-			}
-			else
-			{
-				const Plane& pa = ta.plane();
-				const Plane& pb = tb.plane();
-				LineSegment projectedLine = line;
-				if (!pa.isOnPlane(line) && !pb.isOnPlane(line))
-					projectedLine = pa.project(line);
-				if (!LineSegment::isIntersect(projectedLine, border))
-				{
-					current = border.closestPoint(projectedLine);
-					outOfPath = true;
-				}
-			}
-			if (!outOfPath)
-				continue;
-			size_t cnt = j - idx + 2;
-			this->makeWayPoint(path, line, { pathTri.begin() + idx, cnt });
-			idx = j + 1;
-			break;
+			right = newRight;
+			rightChanged = true;
+			rightIdx = i;
 		}
-		if (!outOfPath)
-			break;
+		if (leftEq || Vec3::dot(normal, cnll) >= 0.0f)
+		{
+			left = newLeft;
+			leftChanged = true;
+			leftIdx = i;
+		}
+		if (!leftChanged && !rightChanged)
+			continue;
+
+		if (rightChanged && !rightEq && Vec3::dot(normal, cnrl) < 0.0f) // right over left check
+		{
+			this->makeWayPoint(path, { cur, left }, { pathTri.begin() + idx, pathTri.begin() + leftIdx + 2 });
+			cur = left;
+			++leftIdx;
+			idx = i = rightIdx = leftIdx;
+			std::tie(left, right) = points[i];
+		}
+		else if (leftChanged && !leftEq && Vec3::dot(normal, cnlr) > 0.0f) // left over right check
+		{
+			this->makeWayPoint(path, { cur, right }, { pathTri.begin() + idx, pathTri.begin() + rightIdx + 2 });
+			cur = right;
+			++rightIdx;
+			idx = i = leftIdx = rightIdx;
+			std::tie(left, right) = points[i];
+		}
 	}
-	size_t cnt = size - idx;
-	this->makeWayPoint(path, { current, end }, { pathTri.begin() + idx, cnt });
+	this->makeWayPoint(path, { cur,end }, { pathTri.begin() + idx, pathTri.end() });
 	path.push_back(end);
 }
 void NavMesh::compress(std::vector<Vec3>& path, std::vector<int>& pathTri)
@@ -193,6 +211,14 @@ LineSegment NavMesh::calcBorder(const Triangle& a, const Triangle& b)
 			if (idxA[i] == idxB[j])
 				v[idx++] = _verts[idxA[i]];
 	return { v[0], v[1] };
+}
+void NavMesh::calcLeftRight(const Triangle& a, const Triangle& b, Vec3& left, Vec3& right)
+{
+	LineSegment portal = this->calcBorder(a, b);
+	left = portal.from();
+	right = portal.to();
+	if (Vec3::dot(a.plane().normal(), Vec3::cross(right - a.barycenter(), left - a.barycenter())) < 0.0f)
+		std::swap(left, right);
 }
 void NavMesh::connectTriangles()
 {

@@ -164,6 +164,11 @@
   <ItemGroup>
     <ClInclude Include="Component.h" />
     <ClInclude Include="Enums.h" />
+    <ClInclude Include="FastMaxHeap.h" />
+    <ClInclude Include="FastMinHeap.h" />
+    <ClInclude Include="FastQueue.h" />
+    <ClInclude Include="FastStack.h" />
+    <ClInclude Include="FastVector.h" />
     <ClInclude Include="Handler.h" />
     <ClInclude Include="LineSegment.h" />
     <ClInclude Include="Math.h" />
@@ -173,6 +178,7 @@
     <ClInclude Include="Quat.h" />
     <ClInclude Include="Structs.h" />
     <ClInclude Include="Triangle.h" />
+    <ClInclude Include="Utils.h" />
     <ClInclude Include="Vec3.h" />
     <ClInclude Include="World.h" />
   </ItemGroup>
