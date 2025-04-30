@@ -12,12 +12,6 @@
     <Filter Include="소스 파일\Object">
       <UniqueIdentifier>{754617c3-4b42-4d00-a4be-d0ef9f152bf2}</UniqueIdentifier>
     </Filter>
-    <Filter Include="소스 파일\Navigation">
-      <UniqueIdentifier>{85e1735a-bbca-410a-aaf9-52280529dcfc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="소스 파일\Math">
-      <UniqueIdentifier>{e1ad6f49-55a0-4edf-96ec-9e032385fb7f}</UniqueIdentifier>
-    </Filter>
     <Filter Include="소스 파일\Utils">
       <UniqueIdentifier>{76fe7290-a9e9-4842-82be-e3c9bf1e60c2}</UniqueIdentifier>
     </Filter>
@@ -38,23 +32,8 @@
     <ClCompile Include="Component.cpp">
       <Filter>소스 파일\Object</Filter>
     </ClCompile>
-    <ClCompile Include="NavMesh.cpp">
-      <Filter>소스 파일\Navigation</Filter>
-    </ClCompile>
-    <ClCompile Include="Quat.cpp">
-      <Filter>소스 파일\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="Vec3.cpp">
-      <Filter>소스 파일\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="Triangle.cpp">
-      <Filter>소스 파일\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="Plane.cpp">
-      <Filter>소스 파일\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="LineSegment.cpp">
-      <Filter>소스 파일\Math</Filter>
+    <ClCompile Include="Player.cpp">
+      <Filter>소스 파일\Object</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -78,47 +57,11 @@
     <ClInclude Include="Component.h">
       <Filter>소스 파일\Object</Filter>
     </ClInclude>
-    <ClInclude Include="NavMesh.h">
-      <Filter>소스 파일\Navigation</Filter>
-    </ClInclude>
-    <ClInclude Include="Quat.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="Vec3.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="Triangle.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="Plane.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
     <ClInclude Include="Structs.h">
       <Filter>소스 파일</Filter>
     </ClInclude>
-    <ClInclude Include="LineSegment.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="Math.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="FastMinHeap.h">
-      <Filter>소스 파일\Utils</Filter>
-    </ClInclude>
-    <ClInclude Include="FastMaxHeap.h">
-      <Filter>소스 파일\Utils</Filter>
-    </ClInclude>
-    <ClInclude Include="FastStack.h">
-      <Filter>소스 파일\Utils</Filter>
-    </ClInclude>
-    <ClInclude Include="FastQueue.h">
-      <Filter>소스 파일\Utils</Filter>
-    </ClInclude>
-    <ClInclude Include="FastVector.h">
-      <Filter>소스 파일\Utils</Filter>
-    </ClInclude>
-    <ClInclude Include="Utils.h">
-      <Filter>소스 파일\Utils</Filter>
+    <ClInclude Include="Player.h">
+      <Filter>소스 파일\Object</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
