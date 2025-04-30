@@ -1,6 +1,7 @@
 #pragma once
 #include <functional>
 #include <boost/asio.hpp>
+#include "TJFEnums.h"
 #include "TJFStructs.h"
 
 class I_EventHandler;

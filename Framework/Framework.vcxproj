@@ -140,6 +140,20 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\Server\BVH.h" />
+    <ClInclude Include="..\Server\FastMaxHeap.h" />
+    <ClInclude Include="..\Server\FastMinHeap.h" />
+    <ClInclude Include="..\Server\FastQueue.h" />
+    <ClInclude Include="..\Server\FastStack.h" />
+    <ClInclude Include="..\Server\FastVector.h" />
+    <ClInclude Include="..\Server\LineSegment.h" />
+    <ClInclude Include="..\Server\Math.h" />
+    <ClInclude Include="..\Server\NavMesh.h" />
+    <ClInclude Include="..\Server\Plane.h" />
+    <ClInclude Include="..\Server\Quat.h" />
+    <ClInclude Include="..\Server\Triangle.h" />
+    <ClInclude Include="..\Server\Utils.h" />
+    <ClInclude Include="..\Server\Vec3.h" />
     <ClInclude Include="Network.h" />
     <ClInclude Include="I_EventHandler.h" />
     <ClInclude Include="TJF.h" />
@@ -151,6 +165,13 @@
     <ClInclude Include="TCPServer.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Server\BVH.cpp" />
+    <ClCompile Include="..\Server\LineSegment.cpp" />
+    <ClCompile Include="..\Server\NavMesh.cpp" />
+    <ClCompile Include="..\Server\Plane.cpp" />
+    <ClCompile Include="..\Server\Quat.cpp" />
+    <ClCompile Include="..\Server\Triangle.cpp" />
+    <ClCompile Include="..\Server\Vec3.cpp" />
     <ClCompile Include="TJF.cpp" />
     <ClCompile Include="EventContainer.cpp" />
     <ClCompile Include="Session.cpp" />

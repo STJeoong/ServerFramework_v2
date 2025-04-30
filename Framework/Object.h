@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include "Math.h"
 
 class Component;
 class Object
@@ -17,6 +18,8 @@ public:
 private:
 
 	std::vector<Component*> _components;
+	Vec3 _position;
+	int _id = 0;
 	bool _active = true;
 };
 
