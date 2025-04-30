@@ -14,6 +14,10 @@ class FastMinHeap
 public:
 	FastMinHeap(int capacity = 1000);
 	~FastMinHeap();
+	FastMinHeap(const FastMinHeap& other);
+	FastMinHeap(FastMinHeap&& other);
+	FastMinHeap& operator=(const FastMinHeap& other);
+	FastMinHeap& operator=(FastMinHeap&& other);
 	void push(T&& val);
 	void push(const T& val);
 	void pop();
@@ -36,6 +40,41 @@ template<typename T>
 inline FastMinHeap<T>::~FastMinHeap()
 {
 	delete[] _arr;
+}
+template<typename T>
+inline FastMinHeap<T>::FastMinHeap(const FastMinHeap<T>& other) : _capacity(other._capacity), _last(other._last)
+{
+	_arr = new T[_capacity];
+	for (int i = 0; i <= _last; ++i)
+		_arr[i] = other._arr[i];
+}
+template<typename T>
+inline FastMinHeap<T>::FastMinHeap(FastMinHeap<T>&& other) : _arr(other._arr), _capacity(other._capacity), _last(other._last)
+{
+	other._arr = nullptr;
+	other._capacity = other._last = 0;
+}
+template<typename T>
+inline FastMinHeap<T>& FastMinHeap<T>::operator=(const FastMinHeap<T>& other)
+{
+	delete[] _arr;
+	_capacity = other._capacity;
+	_last = other._last;
+	_arr = new T[_capacity];
+	for (int i = 0; i <= _last; ++i)
+		_arr[i] = other._arr[i];
+	return *this;
+}
+template<typename T>
+inline FastMinHeap<T>& FastMinHeap<T>::operator=(FastMinHeap<T>&& other)
+{
+	delete[] _arr;
+	_capacity = other._capacity;
+	_last = other._last;
+	_arr = other._arr;
+	other._arr = nullptr;
+	other._capacity = other._last = 0;
+	return *this;
 }
 template<typename T>
 inline void FastMinHeap<T>::push(T&& val)

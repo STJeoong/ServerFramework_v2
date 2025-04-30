@@ -7,6 +7,10 @@ class FastQueue
 public:
 	FastQueue(int capacity = 1000);
 	~FastQueue();
+	FastQueue(const FastQueue& other);
+	FastQueue(FastQueue&& other);
+	FastQueue& operator=(const FastQueue& other);
+	FastQueue& operator=(FastQueue&& other);
 	void push(T&& val);
 	void push(const T& val);
 	void pop();
@@ -31,6 +35,57 @@ template<typename T>
 inline FastQueue<T>::~FastQueue()
 {
 	delete[] _arr;
+}
+template<typename T>
+inline FastQueue<T>::FastQueue(const FastQueue<T>& other) 
+	: _capacity(other._capacity), _size(other._size), _pushIdx(other._pushIdx), _popIdx(other._popIdx)
+{
+	_arr = new T[_capacity];
+	for (int i = _popIdx; i < _popIdx + _size; ++i)
+	{
+		if (i >= _capacity)
+			_arr[i - _capacity] = other._arr[i - _capacity];
+		else
+			_arr[i] = other._arr[i];
+	}
+}
+template<typename T>
+inline FastQueue<T>::FastQueue(FastQueue<T>&& other) 
+	: _arr(other._arr), _capacity(other._capacity), _size(other._size), _pushIdx(other._pushIdx), _popIdx(other._popIdx)
+{
+	other._arr = nullptr;
+	other._capacity = other._size = other._pushIdx = other._popIdx = 0;
+}
+template<typename T>
+inline FastQueue<T>& FastQueue<T>::operator=(const FastQueue<T>& other)
+{
+	delete[] _arr;
+	_capacity = other._capacity;
+	_size = other._size;
+	_pushIdx = other._pushIdx;
+	_popIdx = other._popIdx;
+	_arr = new T[_capacity];
+	for (int i = _popIdx; i < _popIdx + _size; ++i)
+	{
+		if (i >= _capacity)
+			_arr[i - _capacity] = other._arr[i - _capacity];
+		else
+			_arr[i] = other._arr[i];
+	}
+	return *this;
+}
+template<typename T>
+inline FastQueue<T>& FastQueue<T>::operator=(FastQueue<T>&& other)
+{
+	delete[] _arr;
+	_capacity = other._capacity;
+	_size = other._size;
+	_pushIdx = other._pushIdx;
+	_popIdx = other._popIdx;
+	_arr = other._arr;
+	other._arr = nullptr;
+	other._capacity = other._size = other._pushIdx = other._popIdx = 0;
+	return *this;
 }
 template<typename T>
 inline void FastQueue<T>::push(T&& val)

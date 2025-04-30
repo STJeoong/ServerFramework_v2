@@ -5,6 +5,10 @@ class FastStack
 public:
 	FastStack(int capacity = 1000);
 	~FastStack();
+	FastStack(const FastStack& other);
+	FastStack(FastStack&& other);
+	FastStack& operator=(const FastStack& other);
+	FastStack& operator=(FastStack&& other);
 	void push(T&& val);
 	void push(const T& val);
 	void pop();
@@ -27,6 +31,43 @@ template<typename T>
 inline FastStack<T>::~FastStack()
 {
 	delete[] _arr;
+}
+template<typename T>
+inline FastStack<T>::FastStack(const FastStack<T>& other) : _capacity(other._capacity), _last(other._last)
+{
+	_arr = new T[_capacity];
+	for (int i = 0; i <= _last; ++i)
+		_arr[i] = other._arr[i];
+}
+template<typename T>
+inline FastStack<T>::FastStack(FastStack<T>&& other) : _arr(other._arr), _capacity(other._capacity), _last(other._last)
+{
+	other._arr = nullptr;
+	other._capacity = 0;
+	other._last = -1;
+}
+template<typename T>
+inline FastStack<T>& FastStack<T>::operator=(const FastStack<T>& other)
+{
+	delete[] _arr;
+	_capacity = other._capacity;
+	_last = other._last;
+	_arr = new T[_capacity];
+	for (int i = 0; i <= _last; ++i)
+		_arr[i] = other._arr[i];
+	return *this;
+}
+template<typename T>
+inline FastStack<T>& FastStack<T>::operator=(FastStack<T>&& other)
+{
+	delete[] _arr;
+	_capacity = other._capacity;
+	_last = other._last;
+	_arr = other._arr;
+	other._arr = nullptr;
+	other._capacity = 0;
+	other._last = -1;
+	return *this;
 }
 template<typename T>
 inline void FastStack<T>::push(T&& val)

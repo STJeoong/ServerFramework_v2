@@ -6,10 +6,10 @@ class FastMaxHeap
 public:
 	FastMaxHeap(int capacity = 1000);
 	~FastMaxHeap();
-	//FastMaxHeap(const FastMaxHeap& other);
-	//FastMaxHeap(FastMaxHeap&& other);
-	//FastMaxHeap& operator=(const FastMaxHeap& other);
-	//FastMaxHeap& operator=(FastMaxHeap&& other);
+	FastMaxHeap(const FastMaxHeap& other);
+	FastMaxHeap(FastMaxHeap&& other);
+	FastMaxHeap& operator=(const FastMaxHeap& other);
+	FastMaxHeap& operator=(FastMaxHeap&& other);
 	void push(T&& val);
 	void push(const T& val);
 	void pop();
@@ -33,24 +33,41 @@ inline FastMaxHeap<T>::~FastMaxHeap()
 {
 	delete[] _arr;
 }
-//template<typename T>
-//inline FastMaxHeap<T>::FastMaxHeap(const FastMaxHeap& other)
-//{
-//}
-//template<typename T>
-//inline FastMaxHeap<T>::FastMaxHeap(FastMaxHeap&& other)
-//{
-//}
-//template<typename T>
-//inline FastMaxHeap<T>& FastMaxHeap<T>::operator=(const FastMaxHeap<T>& other)
-//{
-//	return *this;
-//}
-//template<typename T>
-//inline FastMaxHeap<T>& FastMaxHeap<T>::operator=(FastMaxHeap<T>&& other)
-//{
-//	return *this;
-//}
+template<typename T>
+inline FastMaxHeap<T>::FastMaxHeap(const FastMaxHeap<T>& other) : _capacity(other._capacity), _last(other._last)
+{
+	_arr = new T[_capacity];
+	for (int i = 0; i <= _last; ++i)
+		_arr[i] = other._arr[i];
+}
+template<typename T>
+inline FastMaxHeap<T>::FastMaxHeap(FastMaxHeap<T>&& other) : _arr(other._arr), _capacity(other._capacity), _last(other._last)
+{
+	other._arr = nullptr;
+	other._capacity = other._last = 0;
+}
+template<typename T>
+inline FastMaxHeap<T>& FastMaxHeap<T>::operator=(const FastMaxHeap<T>& other)
+{
+	delete[] _arr;
+	_capacity = other._capacity;
+	_last = other._last;
+	_arr = new T[_capacity];
+	for (int i = 0; i <= _last; ++i)
+		_arr[i] = other._arr[i];
+	return *this;
+}
+template<typename T>
+inline FastMaxHeap<T>& FastMaxHeap<T>::operator=(FastMaxHeap<T>&& other)
+{
+	delete[] _arr;
+	_capacity = other._capacity;
+	_last = other._last;
+	_arr = other._arr;
+	other._arr = nullptr;
+	other._capacity = other._last = 0;
+	return *this;
+}
 template<typename T>
 inline void FastMaxHeap<T>::push(T&& val)
 {

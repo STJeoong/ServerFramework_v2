@@ -7,6 +7,10 @@ public:
 	FastVector(int cnt, T&& val, int capacity = 1000);
 	FastVector(int capacity = 1000);
 	~FastVector();
+	FastVector(const FastVector& other);
+	FastVector(FastVector&& other);
+	FastVector& operator=(const FastVector& other);
+	FastVector& operator=(FastVector&& other);
 	void push_back(T&& val);
 	void push_back(const T& val);
 	void insert(int at, T&& val);
@@ -58,6 +62,41 @@ template<typename T>
 inline FastVector<T>::~FastVector()
 {
 	delete[] _arr;
+}
+template<typename T>
+inline FastVector<T>::FastVector(const FastVector<T>& other) : _capacity(other._capacity), _size(other._size)
+{
+	_arr = new T[_capacity];
+	for (int i = 0; i < _size; ++i)
+		_arr[i] = other._arr[i];
+}
+template<typename T>
+inline FastVector<T>::FastVector(FastVector<T>&& other) : _arr(other._arr), _capacity(other._capacity), _size(other._size)
+{
+	other._arr = nullptr;
+	other._capacity = other._size = 0;
+}
+template<typename T>
+inline FastVector<T>& FastVector<T>::operator=(const FastVector<T>& other)
+{
+	delete[] _arr;
+	_capacity = other._capacity;
+	_size = other._size;
+	_arr = new T[_capacity];
+	for (int i = 0; i < _size; ++i)
+		_arr[i] = other._arr[i];
+	return *this;
+}
+template<typename T>
+inline FastVector<T>& FastVector<T>::operator=(FastVector<T>&& other)
+{
+	delete[] _arr;
+	_capacity = other._capacity;
+	_size = other._size;
+	_arr = other._arr;
+	other._arr = nullptr;
+	other._capacity = other._size = 0;
+	return *this;
 }
 template<typename T>
 inline void FastVector<T>::push_back(T&& val)
