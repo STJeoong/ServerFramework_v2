@@ -25,6 +25,7 @@ public:
 	void clear();
 	void reserve(int newCapacity);
 	bool empty() const;
+	int size() const;
 private:
 	T* _arr = nullptr;
 	int _capacity = 0;
@@ -174,4 +175,9 @@ template<typename T>
 inline bool FastMinHeap<T>::empty() const
 {
 	return _last == 0;
+}
+template<typename T>
+inline int FastMinHeap<T>::size() const
+{
+	return _last;
 }

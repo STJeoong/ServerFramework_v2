@@ -16,6 +16,7 @@ public:
 	void reserve(int newCapacity);
 	const T& top() const;
 	bool empty() const;
+	int size() const;
 private:
 	T* _arr = nullptr;
 	int _capacity = 0;
@@ -118,4 +119,9 @@ template<typename T>
 inline bool FastStack<T>::empty() const
 {
 	return _last == -1;
+}
+template<typename T>
+inline int FastStack<T>::size() const
+{
+	return _last + 1;
 }

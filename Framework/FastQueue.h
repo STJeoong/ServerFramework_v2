@@ -18,6 +18,7 @@ public:
 	void reserve(int newCapacity);
 	const T& front() const;
 	bool empty() const;
+	int size() const;
 private:
 	T* _arr = nullptr;
 	int _capacity = 0;
@@ -148,4 +149,9 @@ template<typename T>
 inline bool FastQueue<T>::empty() const
 {
 	return _size == 0;
+}
+template<typename T>
+inline int FastQueue<T>::size() const
+{
+	return _size;
 }
