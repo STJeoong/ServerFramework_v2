@@ -1,5 +1,5 @@
+#include "pch.h"
 #include "Quat.h"
-#include <cmath>
 
 
 #pragma region public

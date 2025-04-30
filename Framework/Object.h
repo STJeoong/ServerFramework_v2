@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include "Math.h"
+#include "TJFMath.h"
 
 class Component;
 class Object
@@ -24,7 +24,7 @@ private:
 };
 
 template<typename T, typename ...Args>
-inline T* Object::addComponent(Args && ...args)
+inline T* Object::addComponent(Args&& ...args)
 {
 	T* ret = new T(this, std::forward<Args>(args)...);
 	_components.push_back(ret);

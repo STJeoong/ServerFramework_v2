@@ -21,8 +21,67 @@
     <Filter Include="소스 파일\Utils">
       <UniqueIdentifier>{9956d52b-fbef-4fe5-915b-ceb6cf706159}</UniqueIdentifier>
     </Filter>
+    <Filter Include="소스 파일\Object">
+      <UniqueIdentifier>{17add9a3-3c22-4cc9-a9e5-990bd9e22d99}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="EventContainer.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="Session.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="TCPClient.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="TCPServer.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="TJF.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="BVH.cpp">
+      <Filter>소스 파일\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="Component.cpp">
+      <Filter>소스 파일\Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Plane.cpp">
+      <Filter>소스 파일\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Quat.cpp">
+      <Filter>소스 파일\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="LineSegment.cpp">
+      <Filter>소스 파일\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Object.cpp">
+      <Filter>소스 파일\Object</Filter>
+    </ClCompile>
+    <ClCompile Include="NavMesh.cpp">
+      <Filter>소스 파일\Navigation</Filter>
+    </ClCompile>
+    <ClCompile Include="Triangle.cpp">
+      <Filter>소스 파일\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Vec3.cpp">
+      <Filter>소스 파일\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="EventContainer.h">
+      <Filter>소스 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="I_EventHandler.h">
+      <Filter>소스 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="Network.h">
+      <Filter>소스 파일</Filter>
+    </ClInclude>
     <ClInclude Include="Session.h">
       <Filter>소스 파일</Filter>
     </ClInclude>
@@ -35,15 +94,6 @@
     <ClInclude Include="TJF.h">
       <Filter>소스 파일</Filter>
     </ClInclude>
-    <ClInclude Include="Network.h">
-      <Filter>소스 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="I_EventHandler.h">
-      <Filter>소스 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="EventContainer.h">
-      <Filter>소스 파일</Filter>
-    </ClInclude>
     <ClInclude Include="TJFEnums.h">
       <Filter>소스 파일</Filter>
     </ClInclude>
@@ -53,26 +103,8 @@
     <ClInclude Include="BVH.h">
       <Filter>소스 파일\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="LineSegment.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="Math.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="Plane.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="Quat.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="Triangle.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="Vec3.h">
-      <Filter>소스 파일\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="NavMesh.h">
-      <Filter>소스 파일\Navigation</Filter>
+    <ClInclude Include="Component.h">
+      <Filter>소스 파일\Object</Filter>
     </ClInclude>
     <ClInclude Include="FastMaxHeap.h">
       <Filter>소스 파일\Utils</Filter>
@@ -89,46 +121,35 @@
     <ClInclude Include="FastVector.h">
       <Filter>소스 파일\Utils</Filter>
     </ClInclude>
-    <ClInclude Include="Utils.h">
+    <ClInclude Include="TJFMath.h">
+      <Filter>소스 파일\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Plane.h">
+      <Filter>소스 파일\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Quat.h">
+      <Filter>소스 파일\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="LineSegment.h">
+      <Filter>소스 파일\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Object.h">
+      <Filter>소스 파일\Object</Filter>
+    </ClInclude>
+    <ClInclude Include="NavMesh.h">
+      <Filter>소스 파일\Navigation</Filter>
+    </ClInclude>
+    <ClInclude Include="Triangle.h">
+      <Filter>소스 파일\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Vec3.h">
+      <Filter>소스 파일\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="TJFUtils.h">
       <Filter>소스 파일\Utils</Filter>
     </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="TCPClient.cpp">
+    <ClInclude Include="pch.h">
       <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="TCPServer.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="TJF.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="Session.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="EventContainer.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="BVH.cpp">
-      <Filter>소스 파일\Collision</Filter>
-    </ClCompile>
-    <ClCompile Include="LineSegment.cpp">
-      <Filter>소스 파일\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="Plane.cpp">
-      <Filter>소스 파일\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="Quat.cpp">
-      <Filter>소스 파일\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="Triangle.cpp">
-      <Filter>소스 파일\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="Vec3.cpp">
-      <Filter>소스 파일\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="NavMesh.cpp">
-      <Filter>소스 파일\Navigation</Filter>
-    </ClCompile>
+    </ClInclude>
   </ItemGroup>
 </Project>

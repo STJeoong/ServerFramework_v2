@@ -26,12 +26,6 @@
     <ClCompile Include="Handler.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="Object.cpp">
-      <Filter>소스 파일\Object</Filter>
-    </ClCompile>
-    <ClCompile Include="Component.cpp">
-      <Filter>소스 파일\Object</Filter>
-    </ClCompile>
     <ClCompile Include="Player.cpp">
       <Filter>소스 파일\Object</Filter>
     </ClCompile>
@@ -50,12 +44,6 @@
     </ClInclude>
     <ClInclude Include="Enums.h">
       <Filter>소스 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Object.h">
-      <Filter>소스 파일\Object</Filter>
-    </ClInclude>
-    <ClInclude Include="Component.h">
-      <Filter>소스 파일\Object</Filter>
     </ClInclude>
     <ClInclude Include="Structs.h">
       <Filter>소스 파일</Filter>

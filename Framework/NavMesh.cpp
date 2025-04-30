@@ -1,8 +1,5 @@
+#include "pch.h"
 #include "NavMesh.h"
-#include <fstream>
-#include <format>
-#include <span>
-#include <queue>
 #include "TJFEnums.h"
 
 

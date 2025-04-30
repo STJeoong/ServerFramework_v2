@@ -6,6 +6,10 @@ class FastMaxHeap
 public:
 	FastMaxHeap(int capacity = 1000);
 	~FastMaxHeap();
+	//FastMaxHeap(const FastMaxHeap& other);
+	//FastMaxHeap(FastMaxHeap&& other);
+	//FastMaxHeap& operator=(const FastMaxHeap& other);
+	//FastMaxHeap& operator=(FastMaxHeap&& other);
 	void push(T&& val);
 	void push(const T& val);
 	void pop();
@@ -29,6 +33,24 @@ inline FastMaxHeap<T>::~FastMaxHeap()
 {
 	delete[] _arr;
 }
+//template<typename T>
+//inline FastMaxHeap<T>::FastMaxHeap(const FastMaxHeap& other)
+//{
+//}
+//template<typename T>
+//inline FastMaxHeap<T>::FastMaxHeap(FastMaxHeap&& other)
+//{
+//}
+//template<typename T>
+//inline FastMaxHeap<T>& FastMaxHeap<T>::operator=(const FastMaxHeap<T>& other)
+//{
+//	return *this;
+//}
+//template<typename T>
+//inline FastMaxHeap<T>& FastMaxHeap<T>::operator=(FastMaxHeap<T>&& other)
+//{
+//	return *this;
+//}
 template<typename T>
 inline void FastMaxHeap<T>::push(T&& val)
 {

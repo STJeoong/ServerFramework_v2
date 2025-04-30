@@ -3,6 +3,7 @@
 #include <boost/asio.hpp>
 #include "TJFEnums.h"
 #include "TJFStructs.h"
+#include "TJFUtils.h"
 
 class I_EventHandler;
 

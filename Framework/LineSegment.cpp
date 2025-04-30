@@ -1,7 +1,7 @@
+#include "pch.h"
 #include "LineSegment.h"
 #include "TJFEnums.h"
-#include <stdexcept>
-#include <algorithm>
+
 
 bool LineSegment::isParallel(const LineSegment& a, const LineSegment& b)
 {

@@ -1,6 +1,5 @@
+#include "pch.h"
 #include "Vec3.h"
-#include <utility>
-#include <cmath>
 #include "TJFEnums.h"
 
 #pragma region public static

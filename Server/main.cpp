@@ -1,13 +1,15 @@
 #include <fstream>
-#include <TJF.h>
-#include <I_EventHandler.h>
-#include "Enums.h"
-#include "Handler.h"
-#include "World.h"
-
-using json = nlohmann::json;
+#include <cmath>
+//#include <TJF.h>
+//#include <I_EventHandler.h>
+//#include "Enums.h"
+//#include "Handler.h"
+//#include "World.h"
+//using json = nlohmann::json;
 int main()
 {
+	//FastMaxHeap<int> h1;
+	//FastMaxHeap<int> h2 = h1;
 	/*std::ifstream fstream("config.json");
 	json j = json::parse(fstream);
 	NetworkConfig config = {};

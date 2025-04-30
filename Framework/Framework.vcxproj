@@ -18,6 +18,53 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="BVH.cpp" />
+    <ClCompile Include="Component.cpp" />
+    <ClCompile Include="EventContainer.cpp" />
+    <ClCompile Include="LineSegment.cpp" />
+    <ClCompile Include="NavMesh.cpp" />
+    <ClCompile Include="Object.cpp" />
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Plane.cpp" />
+    <ClCompile Include="Quat.cpp" />
+    <ClCompile Include="Session.cpp" />
+    <ClCompile Include="TCPClient.cpp" />
+    <ClCompile Include="TCPServer.cpp" />
+    <ClCompile Include="TJF.cpp" />
+    <ClCompile Include="Triangle.cpp" />
+    <ClCompile Include="Vec3.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="BVH.h" />
+    <ClInclude Include="Component.h" />
+    <ClInclude Include="EventContainer.h" />
+    <ClInclude Include="FastMaxHeap.h" />
+    <ClInclude Include="FastMinHeap.h" />
+    <ClInclude Include="FastQueue.h" />
+    <ClInclude Include="FastStack.h" />
+    <ClInclude Include="FastVector.h" />
+    <ClInclude Include="I_EventHandler.h" />
+    <ClInclude Include="LineSegment.h" />
+    <ClInclude Include="TJFMath.h" />
+    <ClInclude Include="NavMesh.h" />
+    <ClInclude Include="Network.h" />
+    <ClInclude Include="Object.h" />
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="Plane.h" />
+    <ClInclude Include="Quat.h" />
+    <ClInclude Include="Session.h" />
+    <ClInclude Include="TCPClient.h" />
+    <ClInclude Include="TCPServer.h" />
+    <ClInclude Include="TJF.h" />
+    <ClInclude Include="TJFEnums.h" />
+    <ClInclude Include="TJFStructs.h" />
+    <ClInclude Include="TJFUtils.h" />
+    <ClInclude Include="Triangle.h" />
+    <ClInclude Include="Vec3.h" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
@@ -117,6 +164,8 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;_WIN32_WINNT=0x0A00;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -139,45 +188,6 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClInclude Include="BVH.h" />
-    <ClInclude Include="FastMaxHeap.h" />
-    <ClInclude Include="FastMinHeap.h" />
-    <ClInclude Include="FastQueue.h" />
-    <ClInclude Include="FastStack.h" />
-    <ClInclude Include="FastVector.h" />
-    <ClInclude Include="LineSegment.h" />
-    <ClInclude Include="Math.h" />
-    <ClInclude Include="NavMesh.h" />
-    <ClInclude Include="Network.h" />
-    <ClInclude Include="I_EventHandler.h" />
-    <ClInclude Include="Plane.h" />
-    <ClInclude Include="Quat.h" />
-    <ClInclude Include="TJF.h" />
-    <ClInclude Include="EventContainer.h" />
-    <ClInclude Include="Session.h" />
-    <ClInclude Include="TJFEnums.h" />
-    <ClInclude Include="TJFStructs.h" />
-    <ClInclude Include="TCPClient.h" />
-    <ClInclude Include="TCPServer.h" />
-    <ClInclude Include="Triangle.h" />
-    <ClInclude Include="Utils.h" />
-    <ClInclude Include="Vec3.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="BVH.cpp" />
-    <ClCompile Include="LineSegment.cpp" />
-    <ClCompile Include="NavMesh.cpp" />
-    <ClCompile Include="Plane.cpp" />
-    <ClCompile Include="Quat.cpp" />
-    <ClCompile Include="TJF.cpp" />
-    <ClCompile Include="EventContainer.cpp" />
-    <ClCompile Include="Session.cpp" />
-    <ClCompile Include="TCPClient.cpp" />
-    <ClCompile Include="TCPServer.cpp" />
-    <ClCompile Include="Triangle.cpp" />
-    <ClCompile Include="Vec3.cpp" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

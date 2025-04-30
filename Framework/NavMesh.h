@@ -2,7 +2,7 @@
 #include <vector>
 #include <string>
 #include <span>
-#include "Math.h"
+#include "TJFMath.h"
 
 class NavMesh
 {
