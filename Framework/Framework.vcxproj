@@ -116,7 +116,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;_WIN32_WINNT=0x0A00;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -140,22 +140,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="..\Server\BVH.h" />
-    <ClInclude Include="..\Server\FastMaxHeap.h" />
-    <ClInclude Include="..\Server\FastMinHeap.h" />
-    <ClInclude Include="..\Server\FastQueue.h" />
-    <ClInclude Include="..\Server\FastStack.h" />
-    <ClInclude Include="..\Server\FastVector.h" />
-    <ClInclude Include="..\Server\LineSegment.h" />
-    <ClInclude Include="..\Server\Math.h" />
-    <ClInclude Include="..\Server\NavMesh.h" />
-    <ClInclude Include="..\Server\Plane.h" />
-    <ClInclude Include="..\Server\Quat.h" />
-    <ClInclude Include="..\Server\Triangle.h" />
-    <ClInclude Include="..\Server\Utils.h" />
-    <ClInclude Include="..\Server\Vec3.h" />
+    <ClInclude Include="BVH.h" />
+    <ClInclude Include="FastMaxHeap.h" />
+    <ClInclude Include="FastMinHeap.h" />
+    <ClInclude Include="FastQueue.h" />
+    <ClInclude Include="FastStack.h" />
+    <ClInclude Include="FastVector.h" />
+    <ClInclude Include="LineSegment.h" />
+    <ClInclude Include="Math.h" />
+    <ClInclude Include="NavMesh.h" />
     <ClInclude Include="Network.h" />
     <ClInclude Include="I_EventHandler.h" />
+    <ClInclude Include="Plane.h" />
+    <ClInclude Include="Quat.h" />
     <ClInclude Include="TJF.h" />
     <ClInclude Include="EventContainer.h" />
     <ClInclude Include="Session.h" />
@@ -163,20 +160,23 @@
     <ClInclude Include="TJFStructs.h" />
     <ClInclude Include="TCPClient.h" />
     <ClInclude Include="TCPServer.h" />
+    <ClInclude Include="Triangle.h" />
+    <ClInclude Include="Utils.h" />
+    <ClInclude Include="Vec3.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\Server\BVH.cpp" />
-    <ClCompile Include="..\Server\LineSegment.cpp" />
-    <ClCompile Include="..\Server\NavMesh.cpp" />
-    <ClCompile Include="..\Server\Plane.cpp" />
-    <ClCompile Include="..\Server\Quat.cpp" />
-    <ClCompile Include="..\Server\Triangle.cpp" />
-    <ClCompile Include="..\Server\Vec3.cpp" />
+    <ClCompile Include="BVH.cpp" />
+    <ClCompile Include="LineSegment.cpp" />
+    <ClCompile Include="NavMesh.cpp" />
+    <ClCompile Include="Plane.cpp" />
+    <ClCompile Include="Quat.cpp" />
     <ClCompile Include="TJF.cpp" />
     <ClCompile Include="EventContainer.cpp" />
     <ClCompile Include="Session.cpp" />
     <ClCompile Include="TCPClient.cpp" />
     <ClCompile Include="TCPServer.cpp" />
+    <ClCompile Include="Triangle.cpp" />
+    <ClCompile Include="Vec3.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

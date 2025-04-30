@@ -1,5 +1,5 @@
 #include "LineSegment.h"
-#include "Enums.h"
+#include "TJFEnums.h"
 #include <stdexcept>
 #include <algorithm>
 

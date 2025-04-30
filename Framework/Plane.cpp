@@ -1,5 +1,5 @@
 #include "Plane.h"
-#include "Enums.h"
+#include "TJFEnums.h"
 
 Plane::Plane(const Vec3& a, const Vec3& b, const Vec3& c)
 {

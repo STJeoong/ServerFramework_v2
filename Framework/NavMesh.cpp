@@ -2,8 +2,8 @@
 #include <fstream>
 #include <format>
 #include <span>
-#include "Structs.h"
-#include "Enums.h"
+#include <queue>
+#include "TJFEnums.h"
 
 
 #pragma region public
@@ -48,7 +48,7 @@ bool NavMesh::findPath(int startTri, const Vec3& start, int endTri, const Vec3& 
 	pathTri.clear();
 	std::vector<float> costs(_tris.size(), 1000000000.0f);
 	std::vector<int> trace(_tris.size(), -1);
-	MinHeap<std::tuple<float, float, int>> pq;
+	std::priority_queue<std::tuple<float, float, int>, std::vector<std::tuple<float, float, int>>, std::greater<>> pq;
 
 	costs[startTri] = 0.0f;
 	pq.push({ 0.0f,0.0f,startTri });
