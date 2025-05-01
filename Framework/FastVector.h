@@ -1,10 +1,18 @@
 #pragma once
+/// <summary>
+/// FastVector vs std::vector
+/// 1억개 push_back => 1650ms vs 8195ms
+/// 1억번 [] 호출 => 316ms vs 378ms
+/// 1억번 push_back, clear, 다시 1억번 push_back => 2259ms vs 16201ms
+/// 10만개 push_back, 앞에서부터 erase => 21621ms vs 368ms
+/// </summary>
+/// <typeparam name="T"></typeparam>
 template<typename T>
 class FastVector
 {
 public:
-	FastVector(int cnt, const T& val, int capacity = 1000);
-	FastVector(int cnt, T&& val, int capacity = 1000);
+	FastVector(int cnt, const T& val);
+	FastVector(int cnt, T&& val);
 	FastVector(int capacity = 1000);
 	~FastVector();
 	FastVector(const FastVector& other);
@@ -17,6 +25,7 @@ public:
 	void insert(int at, const T& val);
 	void erase(int at);
 	int size() const;
+	bool empty() const;
 	void clear();
 	void resize(int newSize, const T& val);
 	void resize(int newSize, T&& val);
@@ -32,24 +41,16 @@ private:
 };
 
 template<typename T>
-inline FastVector<T>::FastVector(int cnt, const T& val, int capacity)
+inline FastVector<T>::FastVector(int cnt, const T& val) : _capacity(cnt), _size(cnt)
 {
-	if (cnt > capacity)
-		capacity = cnt;
-	_arr = new T[capacity];
-	_capacity = capacity;
-	_size = cnt;
+	_arr = new T[_capacity];
 	for (int i = 0; i < cnt; ++i)
 		_arr[i] = val;
 }
 template<typename T>
-inline FastVector<T>::FastVector(int cnt, T&& val, int capacity)
+inline FastVector<T>::FastVector(int cnt, T&& val) : _capacity(cnt), _size(cnt)
 {
-	if (cnt > capacity)
-		capacity = cnt;
-	_arr = new T[capacity];
-	_capacity = capacity;
-	_size = cnt;
+	_arr = new T[_capacity];
 	for (int i = 0; i < cnt; ++i)
 		_arr[i] = val;
 }
@@ -148,6 +149,11 @@ template<typename T>
 inline int FastVector<T>::size() const
 {
 	return _size;
+}
+template<typename T>
+inline bool FastVector<T>::empty() const
+{
+	return _size == 0;
 }
 template<typename T>
 inline void FastVector<T>::clear()

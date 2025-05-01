@@ -1,6 +1,11 @@
 #pragma once
 
-//TODO
+/// <summary>
+/// FastQueue vs std::queue
+/// 1000만개 넣었다가 1000만개 pop => 278ms vs 3622ms
+/// 한개씩 push, pop 1000만번 => 160ms vs 3417ms
+/// </summary>
+/// <typeparam name="T"></typeparam>
 template<typename T>
 class FastQueue
 {

@@ -1,10 +1,10 @@
 #pragma once
 
 /// <summary>
-/// 1000만개 데이터 예시 (FastMinHeap vs std::priority_queue)
-/// worst case(오름차순으로 push) : 11982ms vs 13595ms
-/// best case(내림차순으로 push) : 6745ms vs 11031ms
-/// push 후 바로 pop : 125ms vs 6349ms
+/// FastMinHeap vs std::priority_queue
+/// worst case(오름차순으로 1000만개 push) : 11982ms vs 13595ms
+/// best case(내림차순으로 1000만개 push) : 6745ms vs 11031ms
+/// push 후 바로 pop 1000만번 : 125ms vs 6349ms
 /// </summary>
 /// <typeparam name="T"></typeparam>
 
