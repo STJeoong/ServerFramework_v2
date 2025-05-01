@@ -19,10 +19,15 @@ void Session::postRecv()
 				if (_sock.is_open())
 					_sock.close();
 				_wIdx = _rIdx = 0;
+				while (!_q.empty())
+				{
+					auto [data, size] = _q.front();
+					delete[] data;
+					_q.pop();
+				}
 				_network->handleDisconnect(_serial);
 				return;
 			}
-
 			_wIdx += bytes;
 			PacketHeader* header = reinterpret_cast<PacketHeader*>(_buf + _rIdx);
 			while (_wIdx - _rIdx >= sizeof(PacketHeader) && header->size <= _wIdx - _rIdx)
