@@ -11,11 +11,21 @@ struct PacketHeader
 #pragma pack(pop)
 struct TJFEvent
 {
+	TJFEvent() = default;
+	TJFEvent(int serial, char* data) : evtType(TJFEventType::RECV_DATA) {}
+	TJFEvent(TJFEventType evtType, int val) : evtType(evtType)
+	{
+		switch (evtType)
+		{
+		case TJFEventType::CONNECT: serial = val; break;
+		case TJFEventType::DISCONNECT: serial = val; break;
+		case TJFEventType::TIMER: timerEvt = val; break;
+		}
+	}
 	int serial = 0;
 	TJFEventType evtType;
 	char* data = nullptr;
 	int timerEvt = 0;
-	TJFEvent() = default;
 };
 struct NetworkConfig
 {

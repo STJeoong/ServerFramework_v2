@@ -9,8 +9,8 @@ static boost::asio::io_context s_poolContext;
 static EventContainer s_container;
 static std::vector<std::thread> s_networkThreads;
 static std::vector<std::thread> s_threadPool;
-static INetwork* s_network;
-static IEventHandler* s_handler;
+static INetwork* s_network = nullptr;
+static IEventHandler* s_handler = nullptr;
 static bool s_isRunning = true;
 
 void TJF::setNetwork(const NetworkConfig& config, IEventHandler* handler)
@@ -30,14 +30,11 @@ void TJF::addEvent(const TJFEvent& evt)
 {
 	s_container.push(evt);
 }
-void TJF::addTimerEvent(int ms, int timerEvt)
+void TJF::addTimerEvent(int ms, const TJFEvent& evt)
 {
-	TJF::postJobTimer(ms, [timerEvt](const boost::system::error_code& err)
+	TJF::postJobTimer(ms, [evt](const boost::system::error_code& err)
 		{
 			if (err) return;
-			TJFEvent evt = {};
-			evt.evtType = TJFEventType::TIMER;
-			evt.timerEvt = timerEvt;
 			TJF::addEvent(evt);
 		});
 }

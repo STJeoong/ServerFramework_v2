@@ -21,12 +21,6 @@ void Session::postRecv()
 				if (_sock.is_open())
 					_sock.close();
 				_wIdx = _rIdx = 0;
-				while (!_q.empty())
-				{
-					auto [data, size] = _q.front();
-					delete[] data;
-					_q.pop();
-				}
 				_network->handleDisconnect(_serial);
 				return;
 			}
@@ -36,11 +30,7 @@ void Session::postRecv()
 			{
 				char* packet = new char[header->size];
 				memcpy(packet, _buf + _rIdx, header->size);
-				TJFEvent evt = {};
-				evt.serial = _serial;
-				evt.evtType = TJFEventType::RECV_DATA;
-				evt.data = packet;
-				TJF::addEvent(evt);
+				TJF::addEvent(TJFEvent(_serial, packet));
 				_rIdx += header->size;
 			}
 			if (_rIdx > 0)
@@ -64,11 +54,23 @@ void Session::postSend(char* data, int size)
 void Session::onSend(const boost::system::error_code& err)
 {
 	std::lock_guard<std::mutex> lock(_mtx);
-	auto [data, size] = _q.front();
-	delete[] data;
-	_q.pop();
-	if (_q.empty())
-		return;
-	boost::asio::async_write(_sock, boost::asio::buffer(data, size), std::bind(&Session::onSend, this, std::placeholders::_1));
+	if (err)
+	{
+		while (!_q.empty())
+		{
+			auto [data, size] = _q.front();
+			delete[] data;
+			_q.pop();
+		}
+	}
+	else
+	{
+		auto [data, size] = _q.front();
+		delete[] data;
+		_q.pop();
+		if (_q.empty())
+			return;
+		boost::asio::async_write(_sock, boost::asio::buffer(data, size), std::bind(&Session::onSend, this, std::placeholders::_1));
+	}
 }
 #pragma endregion

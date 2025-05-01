@@ -11,5 +11,5 @@ void World::setFPS(int fps)
 }
 void World::update()
 {
-	TJF::addTimerEvent(s_dt, (int)TimerEvent::UPDATE_WORLD);
+	TJF::addTimerEvent(s_dt, TJFEvent(TJFEventType::TIMER, static_cast<int>(TimerEvent::UPDATE_WORLD)));
 }
