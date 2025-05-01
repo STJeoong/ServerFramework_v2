@@ -139,9 +139,6 @@
     <ClInclude Include="pch.h">
       <Filter>소스 파일</Filter>
     </ClInclude>
-    <ClInclude Include="Network.h">
-      <Filter>소스 파일\Network</Filter>
-    </ClInclude>
     <ClInclude Include="Session.h">
       <Filter>소스 파일\Network</Filter>
     </ClInclude>

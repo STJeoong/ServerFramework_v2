@@ -2,17 +2,17 @@
 #include "EventContainer.h"
 
 #pragma region public
-void EventContainer::push(std::pair<int, TJFEvent> evt)
+void EventContainer::push(const TJFEvent& evt)
 {
 	std::lock_guard<std::mutex> lock(_mtx);
 	_q.push(evt);
 	_cv.notify_one();
 }
-std::pair<int, TJFEvent> EventContainer::pop()
+TJFEvent EventContainer::pop()
 {
 	std::unique_lock<std::mutex> lock(_mtx);
 	_cv.wait(lock, [this] { return !_q.empty(); });
-	std::pair<int, TJFEvent> ret = _q.front();
+	TJFEvent ret = _q.front();
 	_q.pop();
 	return ret;
 }

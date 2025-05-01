@@ -4,8 +4,8 @@
 #include "TJF.h"
 
 #pragma region public
-TCPServer::TCPServer(int netId, boost::asio::io_context& context, const std::string& ip, uint16_t port, int maxSession)
-	: Network(netId), _context(context), _acceptor(context, boost::asio::ip::tcp::endpoint(boost::asio::ip::make_address(ip), port))
+TCPServer::TCPServer(boost::asio::io_context& context, const std::string& ip, uint16_t port, int maxSession)
+	: _context(context), _acceptor(context, boost::asio::ip::tcp::endpoint(boost::asio::ip::make_address(ip), port))
 {
 	for (int i = 0; i < maxSession; ++i)
 	{
@@ -27,7 +27,7 @@ void TCPServer::handleDisconnect(int serial)
 	TJFEvent evt = {};
 	evt.serial = serial;
 	evt.evtType = TJFEventType::DISCONNECT;
-	TJF::addEvent(this->netId(), evt);
+	TJF::addEvent(evt);
 	std::cout << serial << " 클라이언트 접속 종료\n";
 
 	this->postAccept(serial);
@@ -62,7 +62,7 @@ void TCPServer::onAccept(const boost::system::error_code& err, Session* session)
 		TJFEvent evt = {};
 		evt.serial = session->serial();
 		evt.evtType = TJFEventType::CONNECT;
-		TJF::addEvent(this->netId(), evt);
+		TJF::addEvent(evt);
 		session->postRecv();
 	}
 

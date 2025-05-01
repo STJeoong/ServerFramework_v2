@@ -1,40 +1,34 @@
 #include "pch.h"
 #include "TJF.h"
 #include "EventContainer.h"
-#include "Network.h"
 #include "TCPServer.h"
 #include "TCPClient.h"
 
-static boost::asio::io_context s_networkcontext;
+static boost::asio::io_context s_networkContext;
 static boost::asio::io_context s_poolContext;
 static EventContainer s_container;
-static std::vector<Network*> s_networks;
 static std::vector<std::thread> s_networkThreads;
 static std::vector<std::thread> s_threadPool;
-static std::vector<IEventHandler*> s_handlers;
+static INetwork* s_network;
+static IEventHandler* s_handler;
 static bool s_isRunning = true;
 
-bool TJF::addNetwork(int netId, const NetworkConfig& config, IEventHandler* handler)
+void TJF::setNetwork(const NetworkConfig& config, IEventHandler* handler)
 {
-	if (s_networks.size() <= netId)
-	{
-		s_networks.resize((size_t)netId + 1, nullptr);
-		s_handlers.resize((size_t)netId + 1, nullptr);
-	}
-
 	if (config.network == "server")
-		s_networks[netId] = new TCPServer(netId, s_networkcontext, config.ip, config.port, config.maxSession);
+		s_network = new TCPServer(s_networkContext, config.ip, config.port, config.maxSession);
 	else if (config.network == "client")
-		s_networks[netId] = new TCPClient(netId, s_networkcontext, config.ip, config.port);
+		s_network = new TCPClient(s_networkContext, config.ip, config.port);
 	else
-		return false;
-
-	s_handlers[netId] = handler;
-	return true;
+		throw std::runtime_error("undefined network type");
+	
+	if (handler == nullptr)
+		throw std::runtime_error("handler is nullptr");
+	s_handler = handler;
 }
-void TJF::addEvent(int netId, TJFEvent evt)
+void TJF::addEvent(const TJFEvent& evt)
 {
-	s_container.push({ netId, evt });
+	s_container.push(evt);
 }
 void TJF::addTimerEvent(int ms, int timerEvt)
 {
@@ -44,7 +38,7 @@ void TJF::addTimerEvent(int ms, int timerEvt)
 			TJFEvent evt = {};
 			evt.evtType = TJFEventType::TIMER;
 			evt.timerEvt = timerEvt;
-			TJF::addEvent(0, evt);
+			TJF::addEvent(evt);
 		});
 }
 void TJF::postJob(std::function<void()> job)
@@ -58,47 +52,48 @@ void TJF::postJobTimer(int ms, std::function<void(const boost::system::error_cod
 	s_timer.expires_from_now(std::chrono::milliseconds(ms));
 	s_timer.async_wait(std::move(job)); // async_wait 자체가 error_code를 인자를 받는 함수만 받게 돼있음.
 }
-void TJF::sendPacket(int netId, int serial, char* data, int size)
+void TJF::sendPacket(int serial, char* data, int size)
 {
-	s_networks[netId]->send(serial, data, size);
+	s_network->send(serial, data, size);
 }
-void TJF::disconnect(int netId, int serial)
+void TJF::disconnect(int serial)
 {
-	s_networks[netId]->disconnect(serial);
+	s_network->disconnect(serial);
 }
 void TJF::run(int threadCnt, int threadPoolCnt)
 {
+	if (s_network == nullptr || s_handler == nullptr)
+		throw std::runtime_error("network or handler is nullptr");
+
 	boost::asio::make_work_guard(s_poolContext);
 	for (int i = 0; i < threadCnt; ++i)
-		s_networkThreads.push_back(std::thread([]() { s_networkcontext.run(); }));
+		s_networkThreads.push_back(std::thread([]() { s_networkContext.run(); }));
 	for (int i = 0; i < threadPoolCnt; ++i)
 		s_threadPool.push_back(std::thread([]() { s_poolContext.run(); }));
 	while (s_isRunning)
 	{
-		auto [netId, evt] = s_container.pop();
+		TJFEvent evt = s_container.pop();
 		switch (evt.evtType)
 		{
-		case TJFEventType::CONNECT: s_handlers[netId]->handleConnect(evt.serial); break;
-		case TJFEventType::DISCONNECT: s_handlers[netId]->handleDisconnect(evt.serial); break;
-		case TJFEventType::RECV_DATA: s_handlers[netId]->handlePacket(evt.serial, evt.data); delete[] evt.data; break;
-		case TJFEventType::TIMER: s_handlers[netId]->handleTimer(evt.timerEvt); break;
+		case TJFEventType::CONNECT: s_handler->handleConnect(evt.serial); break;
+		case TJFEventType::DISCONNECT: s_handler->handleDisconnect(evt.serial); break;
+		case TJFEventType::RECV_DATA: s_handler->handlePacket(evt.serial, evt.data); delete[] evt.data; break;
+		case TJFEventType::TIMER: s_handler->handleTimer(evt.timerEvt); break;
 		case TJFEventType::TERMINATED: s_isRunning = false; break;
 		}
 	}
-	s_networkcontext.stop();
+	s_networkContext.stop();
 	s_poolContext.stop();
 	for (int i = 0; i < threadCnt; ++i)
 		s_networkThreads[i].join();
 	for (int i = 0; i < threadPoolCnt; ++i)
 		s_threadPool[i].join();
-	for (int i = 0; i < s_networks.size(); ++i)
-		delete s_networks[i];
-	for (int i = 0; i < s_handlers.size(); ++i)
-		delete s_handlers[i];
+	delete s_network;
+	delete s_handler;
 }
 void TJF::terminate()
 {
 	TJFEvent evt = {};
 	evt.evtType = TJFEventType::TERMINATED;
-	TJF::addEvent(0, evt);
+	TJF::addEvent(evt);
 }

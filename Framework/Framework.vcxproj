@@ -50,7 +50,6 @@
     <ClInclude Include="TJFInterfaces.h" />
     <ClInclude Include="TJFMath.h" />
     <ClInclude Include="NavMesh.h" />
-    <ClInclude Include="Network.h" />
     <ClInclude Include="Object.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Plane.h" />

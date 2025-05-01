@@ -1,10 +1,10 @@
 #include "pch.h"
 #include "Session.h"
-#include "Network.h"
+#include "TJFInterfaces.h"
 #include "TJF.h"
 
 #pragma region public
-Session::Session(int serial, Network* network, boost::asio::io_context& context)
+Session::Session(int serial, INetwork* network, boost::asio::io_context& context)
 	: _serial(serial), _network(network), _sock(context) {}
 void Session::postRecv()
 {
@@ -13,9 +13,11 @@ void Session::postRecv()
 		{
 			if (err)
 			{
-				std::cout << "연결이 끊어졌습니다\n";
 				if (err != boost::asio::error::eof)
 					std::cout << std::format("error : {}({})\n", err.message(), err.value());
+				else
+					std::cout << "연결이 종료되었습니다.\n";
+
 				if (_sock.is_open())
 					_sock.close();
 				_wIdx = _rIdx = 0;
@@ -38,7 +40,7 @@ void Session::postRecv()
 				evt.serial = _serial;
 				evt.evtType = TJFEventType::RECV_DATA;
 				evt.data = packet;
-				TJF::addEvent(_network->netId(), evt);
+				TJF::addEvent(evt);
 				_rIdx += header->size;
 			}
 			if (_rIdx > 0)

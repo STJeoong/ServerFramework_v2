@@ -1,13 +1,13 @@
 #pragma once
 #include <boost/asio.hpp>
-#include "Network.h"
+#include "TJFInterfaces.h"
 
 class Session;
-class TCPClient : public Network
+class TCPClient : public INetwork
 {
 public:
-	TCPClient(int netId, boost::asio::io_context& context, const std::string& ip, uint16_t port);
-	// I_Network을(를) 통해 상속됨
+	TCPClient(boost::asio::io_context& context, const std::string& ip, uint16_t port);
+	// INetwork을(를) 통해 상속됨
 	virtual void send(int serial, char* data, int size) override;
 	virtual void disconnect(int serial) override;
 	virtual void handleDisconnect(int serial) override;

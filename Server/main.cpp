@@ -16,7 +16,7 @@ int main()
 	int fps = j["fps"];
 	j["server"].get_to(config);
 
-	TJF::addNetwork((int)NetworkID::SERVER, config, new Handler());
+	TJF::setNetwork(config, new Handler());
 	/*World::setFPS(fps);
 	TJFEvent evt = {};
 	evt.timerEvt = (int)TimerEvent::UPDATE_WORLD;

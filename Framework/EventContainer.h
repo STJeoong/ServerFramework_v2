@@ -7,11 +7,11 @@
 class EventContainer
 {
 public:
-	void push(std::pair<int, TJFEvent> evt);
-	std::pair<int, TJFEvent> pop();
+	void push(const TJFEvent& evt);
+	TJFEvent pop();
 private:
 
-	std::queue<std::pair<int, TJFEvent>> _q;
+	std::queue<TJFEvent> _q;
 	std::mutex _mtx;
 	std::condition_variable _cv;
 };

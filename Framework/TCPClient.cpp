@@ -4,8 +4,8 @@
 #include "TJF.h"
 
 #pragma region public
-TCPClient::TCPClient(int netId, boost::asio::io_context& context, const std::string& ip, uint16_t port)
-	: Network(netId), _context(context)
+TCPClient::TCPClient(boost::asio::io_context& context, const std::string& ip, uint16_t port)
+	: _context(context)
 {
 	_session = new Session(0, this, context);
 	boost::asio::ip::tcp::endpoint endpoint(boost::asio::ip::make_address(ip), port);
@@ -19,7 +19,7 @@ TCPClient::TCPClient(int netId, boost::asio::io_context& context, const std::str
 				std::cout << "connected\n";
 				TJFEvent evt = {};
 				evt.evtType = TJFEventType::CONNECT;
-				TJF::addEvent(this->netId(), evt);
+				TJF::addEvent(evt);
 				_session->postRecv();
 			}
 		});
@@ -28,7 +28,7 @@ void TCPClient::handleDisconnect(int serial)
 {
 	TJFEvent evt = {};
 	evt.evtType = TJFEventType::DISCONNECT;
-	TJF::addEvent(this->netId(), evt);
+	TJF::addEvent(evt);
 }
 void TCPClient::send(int serial, char* data, int size)
 {

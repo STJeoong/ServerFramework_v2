@@ -4,12 +4,12 @@
 #include <mutex>
 #include <queue>
 
-class Network;
+class INetwork;
 class Session
 {
 	static const int RECV_BUF_SIZE = 1024;
 public:
-	Session(int serial, Network* network, boost::asio::io_context& context);
+	Session(int serial, INetwork* network, boost::asio::io_context& context);
 	boost::asio::ip::tcp::socket& sock() { return _sock; }
 	int serial() const { return _serial; }
 	void postRecv();
@@ -18,7 +18,7 @@ private:
 	void onSend(const boost::system::error_code& err);
 
 	int _serial = -1;
-	Network* _network = nullptr;
+	INetwork* _network = nullptr;
 	boost::asio::ip::tcp::socket _sock;
 
 	size_t _rIdx = 0;
