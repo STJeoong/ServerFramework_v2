@@ -2,7 +2,6 @@
 #include "TJF.h"
 #include "EventContainer.h"
 #include "Network.h"
-#include "I_EventHandler.h"
 #include "TCPServer.h"
 #include "TCPClient.h"
 
@@ -12,10 +11,10 @@ static EventContainer s_container;
 static std::vector<Network*> s_networks;
 static std::vector<std::thread> s_networkThreads;
 static std::vector<std::thread> s_threadPool;
-static std::vector<I_EventHandler*> s_handlers;
+static std::vector<IEventHandler*> s_handlers;
 static bool s_isRunning = true;
 
-bool TJF::addNetwork(int netId, const NetworkConfig& config, I_EventHandler* handler)
+bool TJF::addNetwork(int netId, const NetworkConfig& config, IEventHandler* handler)
 {
 	if (s_networks.size() <= netId)
 	{
@@ -57,7 +56,7 @@ void TJF::postJobTimer(int ms, std::function<void(const boost::system::error_cod
 	static boost::asio::steady_timer s_timer(s_poolContext);
 
 	s_timer.expires_from_now(std::chrono::milliseconds(ms));
-	s_timer.async_wait(std::move(job));
+	s_timer.async_wait(std::move(job)); // async_wait 자체가 error_code를 인자를 받는 함수만 받게 돼있음.
 }
 void TJF::sendPacket(int netId, int serial, char* data, int size)
 {

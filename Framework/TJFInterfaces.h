@@ -1,9 +1,8 @@
 #pragma once
-
-class I_EventHandler
+class IEventHandler
 {
 public:
-	virtual ~I_EventHandler() = default;
+	virtual ~IEventHandler() = default;
 	virtual void handleConnect(int serial) = 0;
 	virtual void handleDisconnect(int serial) = 0;
 	virtual void handlePacket(int serial, char* data) = 0;

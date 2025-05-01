@@ -46,8 +46,8 @@
     <ClInclude Include="FastQueue.h" />
     <ClInclude Include="FastStack.h" />
     <ClInclude Include="FastVector.h" />
-    <ClInclude Include="I_EventHandler.h" />
     <ClInclude Include="LineSegment.h" />
+    <ClInclude Include="TJFInterfaces.h" />
     <ClInclude Include="TJFMath.h" />
     <ClInclude Include="NavMesh.h" />
     <ClInclude Include="Network.h" />

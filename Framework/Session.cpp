@@ -13,18 +13,19 @@ void Session::postRecv()
 		{
 			if (err)
 			{
-				std::cout << "연결이 끊어졌습니다" << '\n';
+				std::cout << "연결이 끊어졌습니다\n";
 				if (err != boost::asio::error::eof)
-					std::cout << "error No : " << err.value() << " error message : " << err.message() << '\n';
+					std::cout << std::format("error : {}({})\n", err.message(), err.value());
 				if (_sock.is_open())
 					_sock.close();
+				_wIdx = _rIdx = 0;
 				_network->handleDisconnect(_serial);
 				return;
 			}
 
 			_wIdx += bytes;
 			PacketHeader* header = reinterpret_cast<PacketHeader*>(_buf + _rIdx);
-			while (_wIdx - _rIdx >= sizeof(PacketHeader) && header->size >= _wIdx - _rIdx)
+			while (_wIdx - _rIdx >= sizeof(PacketHeader) && header->size <= _wIdx - _rIdx)
 			{
 				char* packet = new char[header->size];
 				memcpy(packet, _buf + _rIdx, header->size);
@@ -33,8 +34,10 @@ void Session::postRecv()
 				evt.evtType = TJFEventType::RECV_DATA;
 				evt.data = packet;
 				TJF::addEvent(_network->netId(), evt);
+				_rIdx += header->size;
 			}
-			memcpy(_buf, _buf + _rIdx, _wIdx - _rIdx);
+			if (_rIdx > 0)
+				memcpy(_buf, _buf + _rIdx, _wIdx - _rIdx);
 			_wIdx -= _rIdx;
 			_rIdx = 0;
 			this->postRecv();

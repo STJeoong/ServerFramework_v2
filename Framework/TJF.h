@@ -4,14 +4,15 @@
 #include "TJFEnums.h"
 #include "TJFStructs.h"
 #include "TJFUtils.h"
+#include "TJFInterfaces.h"
 
-class I_EventHandler;
+class IEventHandler;
 
 // tae jeong framework
 class TJF
 {
 public:
-	static bool addNetwork(int netId, const NetworkConfig& config, I_EventHandler* handler);
+	static bool addNetwork(int netId, const NetworkConfig& config, IEventHandler* handler);
 	static void sendPacket(int netId, int serial, char* data, int size);
 	static void disconnect(int netId, int serial);
 	static void addEvent(int netId, TJFEvent evt);

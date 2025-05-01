@@ -1,9 +1,9 @@
 #pragma once
-#include <I_EventHandler.h>
-class Handler : public I_EventHandler
+#include <TJFInterfaces.h>
+class Handler : public IEventHandler
 {
 public:
-	// I_EventHandler을(를) 통해 상속됨
+	// IEventHandler을(를) 통해 상속됨
 	virtual void handleConnect(int serial) override;
 	virtual void handleDisconnect(int serial) override;
 	virtual void handlePacket(int serial, char* data) override;
