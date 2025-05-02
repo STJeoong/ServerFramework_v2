@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "Plane.h"
-#include "TJFEnums.h"
+#include "TJFMathEnums.h"
 
 Plane::Plane(const Vec3& a, const Vec3& b, const Vec3& c)
 {

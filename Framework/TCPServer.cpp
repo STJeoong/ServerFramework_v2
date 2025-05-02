@@ -24,7 +24,10 @@ TCPServer::~TCPServer()
 }
 void TCPServer::handleDisconnect(int serial)
 {
-	TJF::addEvent(TJFEvent(TJFEventType::DISCONNECT, serial));
+	TJFEvent evt = {};
+	evt.evtType = TJFEventType::DISCONNECT;
+	evt.serial = serial;
+	TJF::addEvent(evt);
 	std::cout << serial << " 클라이언트 접속 종료\n";
 
 	this->postAccept(serial);
@@ -56,7 +59,10 @@ void TCPServer::onAccept(const boost::system::error_code& err, Session* session)
 	if (!err)
 	{
 		std::cout << session->serial() << " 클라이언트 접속 완료\n";
-		TJF::addEvent(TJFEvent(TJFEventType::CONNECT, session->serial()));
+		TJFEvent evt = {};
+		evt.evtType = TJFEventType::CONNECT;
+		evt.serial = session->serial();
+		TJF::addEvent(evt);
 		session->postRecv();
 	}
 

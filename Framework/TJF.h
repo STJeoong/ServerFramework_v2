@@ -1,12 +1,10 @@
 #pragma once
 #include <functional>
 #include <boost/asio.hpp>
-#include "TJFEnums.h"
-#include "TJFStructs.h"
 #include "TJFUtils.h"
-#include "TJFInterfaces.h"
-
-class IEventHandler;
+#include "TJFNetwork.h"
+#include "TJFMath.h"
+#include "TJFEvent.h"
 
 // tae jeong framework
 class TJF

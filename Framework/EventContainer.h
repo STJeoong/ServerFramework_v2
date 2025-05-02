@@ -2,7 +2,7 @@
 #include <mutex>
 #include <queue>
 #include <condition_variable>
-#include "TJF.h"
+#include "TJFEventStructs.h"
 
 class EventContainer
 {

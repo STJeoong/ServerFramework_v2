@@ -46,8 +46,12 @@
     <ClInclude Include="FastQueue.h" />
     <ClInclude Include="FastStack.h" />
     <ClInclude Include="FastVector.h" />
+    <ClInclude Include="IEventHandler.h" />
+    <ClInclude Include="INetwork.h" />
     <ClInclude Include="LineSegment.h" />
-    <ClInclude Include="TJFInterfaces.h" />
+    <ClInclude Include="TJFEvent.h" />
+    <ClInclude Include="TJFEventEnums.h" />
+    <ClInclude Include="TJFEventStructs.h" />
     <ClInclude Include="TJFMath.h" />
     <ClInclude Include="NavMesh.h" />
     <ClInclude Include="Object.h" />
@@ -58,8 +62,9 @@
     <ClInclude Include="TCPClient.h" />
     <ClInclude Include="TCPServer.h" />
     <ClInclude Include="TJF.h" />
-    <ClInclude Include="TJFEnums.h" />
-    <ClInclude Include="TJFStructs.h" />
+    <ClInclude Include="TJFMathEnums.h" />
+    <ClInclude Include="TJFNetwork.h" />
+    <ClInclude Include="TJFNetworkStructs.h" />
     <ClInclude Include="TJFUtils.h" />
     <ClInclude Include="Triangle.h" />
     <ClInclude Include="Vec3.h" />

@@ -2,6 +2,7 @@
 /// <summary>
 /// FastVector vs std::vector
 /// 1억개 push_back => 1650ms vs 8195ms
+/// (clear하고 1000개 push_back)를 10만번 => 674ms vs 7881ms
 /// 1억번 [] 호출 => 316ms vs 378ms
 /// 1억번 push_back, clear, 다시 1억번 push_back => 2259ms vs 16201ms
 /// 10만개 push_back, 앞에서부터 erase => 21621ms vs 368ms

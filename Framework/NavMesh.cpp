@@ -1,6 +1,5 @@
 #include "pch.h"
 #include "NavMesh.h"
-#include "TJFEnums.h"
 
 
 #pragma region public

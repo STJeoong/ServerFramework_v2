@@ -1,5 +1,5 @@
 #pragma once
-#include <TJFInterfaces.h>
+#include <IEventHandler.h>
 class Handler : public IEventHandler
 {
 public:

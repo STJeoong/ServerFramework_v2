@@ -1,6 +1,6 @@
 #pragma once
 #include <boost/asio.hpp>
-#include "TJFInterfaces.h"
+#include "INetwork.h"
 
 class Session;
 class TCPClient : public INetwork

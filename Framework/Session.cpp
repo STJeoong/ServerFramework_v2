@@ -1,6 +1,5 @@
 #include "pch.h"
 #include "Session.h"
-#include "TJFInterfaces.h"
 #include "TJF.h"
 
 #pragma region public
@@ -15,8 +14,6 @@ void Session::postRecv()
 			{
 				if (err != boost::asio::error::eof)
 					std::cout << std::format("error : {}({})\n", err.message(), err.value());
-				else
-					std::cout << "연결이 종료되었습니다.\n";
 
 				if (_sock.is_open())
 					_sock.close();
@@ -30,7 +27,11 @@ void Session::postRecv()
 			{
 				char* packet = new char[header->size];
 				memcpy(packet, _buf + _rIdx, header->size);
-				TJF::addEvent(TJFEvent(_serial, packet));
+				TJFEvent evt = {};
+				evt.evtType = TJFEventType::RECV_DATA;
+				evt.serial = _serial;
+				evt.data = packet;
+				TJF::addEvent(evt);
 				_rIdx += header->size;
 			}
 			if (_rIdx > 0)

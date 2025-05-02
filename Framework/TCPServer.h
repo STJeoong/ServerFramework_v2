@@ -3,7 +3,7 @@
 #include <vector>
 #include <queue>
 #include <mutex>
-#include "TJFInterfaces.h"
+#include "INetwork.h"
 
 class Session;
 class TCPServer : public INetwork

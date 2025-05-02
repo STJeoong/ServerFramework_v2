@@ -17,14 +17,18 @@ TCPClient::TCPClient(boost::asio::io_context& context, const std::string& ip, ui
 			else
 			{
 				std::cout << "connected\n";
-				TJF::addEvent(TJFEvent(TJFEventType::CONNECT, 0));
+				TJFEvent evt = {};
+				evt.evtType = TJFEventType::CONNECT;
+				TJF::addEvent(evt);
 				_session->postRecv();
 			}
 		});
 }
 void TCPClient::handleDisconnect(int serial)
 {
-	TJF::addEvent(TJFEvent(TJFEventType::DISCONNECT, 0));
+	TJFEvent evt = {};
+	evt.evtType = TJFEventType::DISCONNECT;
+	TJF::addEvent(evt);
 }
 void TCPClient::send(int serial, char* data, int size)
 {

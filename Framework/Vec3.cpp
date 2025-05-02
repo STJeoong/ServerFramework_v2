@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "Vec3.h"
-#include "TJFEnums.h"
+#include "TJFMathEnums.h"
 
 #pragma region public static
 float Vec3::dot(const Vec3& v1, const Vec3& v2)
