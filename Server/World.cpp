@@ -1,18 +1,18 @@
 #include "World.h"
 #include "Enums.h"
 #include <TJF.h>
-#include <vector>
 
-static int s_dt = 0;
+static std::chrono::milliseconds s_dt = std::chrono::milliseconds(0);
 
 void World::setFPS(int fps)
 {
-	s_dt = 1000 / fps;
+	std::chrono::milliseconds(1000 / fps);
 }
-void World::update()
+const std::chrono::milliseconds& World::dt()
 {
-	TJFEvent evt = {};
-	evt.evtType = TJFEventType::TIMER;
-	evt.timerEvt = static_cast<int>(TimerEvent::UPDATE_WORLD);
-	TJF::addTimerEvent(s_dt, evt);
+	return s_dt;
+}
+void World::update(const boost::system::error_code& err)
+{
+	if (err) return;
 }

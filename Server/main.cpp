@@ -7,7 +7,7 @@
 #include <iostream>
 using json = nlohmann::json;
 int main()
-{
+{	
 	std::ifstream fstream("config.json");
 	json j = json::parse(fstream);
 	NetworkConfig config = {};

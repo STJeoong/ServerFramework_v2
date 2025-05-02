@@ -15,6 +15,9 @@
     <Filter Include="소스 파일\Utils">
       <UniqueIdentifier>{76fe7290-a9e9-4842-82be-e3c9bf1e60c2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="소스 파일\Protocol">
+      <UniqueIdentifier>{9c2cb4f3-a23b-41c6-9990-b44cdaae689b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -29,10 +32,31 @@
     <ClCompile Include="Player.cpp">
       <Filter>소스 파일\Object</Filter>
     </ClCompile>
+    <ClCompile Include="enum.pb.cc">
+      <Filter>소스 파일\Protocol</Filter>
+    </ClCompile>
+    <ClCompile Include="protocol.pb.cc">
+      <Filter>소스 파일\Protocol</Filter>
+    </ClCompile>
+    <ClCompile Include="struct.pb.cc">
+      <Filter>소스 파일\Protocol</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="config.json">
       <Filter>소스 파일</Filter>
+    </None>
+    <None Include="Protocol\enum.proto">
+      <Filter>소스 파일\Protocol</Filter>
+    </None>
+    <None Include="Protocol\protocol.bat">
+      <Filter>소스 파일\Protocol</Filter>
+    </None>
+    <None Include="Protocol\protocol.proto">
+      <Filter>소스 파일\Protocol</Filter>
+    </None>
+    <None Include="Protocol\struct.proto">
+      <Filter>소스 파일\Protocol</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
@@ -50,6 +74,15 @@
     </ClInclude>
     <ClInclude Include="Player.h">
       <Filter>소스 파일\Object</Filter>
+    </ClInclude>
+    <ClInclude Include="enum.pb.h">
+      <Filter>소스 파일\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="protocol.pb.h">
+      <Filter>소스 파일\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="struct.pb.h">
+      <Filter>소스 파일\Protocol</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

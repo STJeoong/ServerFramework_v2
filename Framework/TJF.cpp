@@ -10,6 +10,10 @@ static INetwork* s_network = nullptr;
 static IEventHandler* s_handler = nullptr;
 static bool s_isRunning = true;
 
+boost::asio::io_context& TJF::poolContext()
+{
+	return s_poolContext;
+}
 void TJF::setNetwork(const NetworkConfig& config, IEventHandler* handler)
 {
 	if (config.network == "server")
@@ -23,32 +27,34 @@ void TJF::setNetwork(const NetworkConfig& config, IEventHandler* handler)
 		throw std::runtime_error("handler is nullptr");
 	s_handler = handler;
 }
+void TJF::sendPacket(int serial, int packetID, const google::protobuf::Message& message)
+{
+	size_t size = message.ByteSizeLong() + sizeof(PacketHeader);
+	char* data = new char[size];
+	PacketHeader* header = reinterpret_cast<PacketHeader*>(data);
+
+	header->id = packetID;
+	header->size = static_cast<uint16_t>(size);
+	message.SerializeToArray(data + sizeof(PacketHeader), static_cast<int>(size));
+	s_network->send(serial, data, static_cast<int>(size));
+}
+void TJF::sendPacket(int serial, int packetID)
+{
+	size_t size = sizeof(PacketHeader);
+	char* data = new char[size];
+	PacketHeader* header = reinterpret_cast<PacketHeader*>(data);
+
+	header->id = static_cast<uint16_t>(packetID);
+	header->size = static_cast<uint16_t>(size);
+	s_network->send(serial, data, static_cast<int>(size));
+}
 void TJF::addEvent(const TJFEvent& evt)
 {
 	s_container.push(evt);
 }
-void TJF::addTimerEvent(int ms, const TJFEvent& evt)
-{
-	TJF::postJobTimer(ms, [evt](const boost::system::error_code& err)
-		{
-			if (err) return;
-			TJF::addEvent(evt);
-		});
-}
 void TJF::postJob(std::function<void()> job)
 {
-	s_poolContext.post(std::move(job));
-}
-void TJF::postJobTimer(int ms, std::function<void(const boost::system::error_code&)> job)
-{
-	static boost::asio::steady_timer s_timer(s_poolContext);
-
-	s_timer.expires_from_now(std::chrono::milliseconds(ms));
-	s_timer.async_wait(std::move(job)); // async_wait 자체가 error_code를 인자를 받는 함수만 받게 돼있음.
-}
-void TJF::sendPacket(int serial, char* data, int size)
-{
-	s_network->send(serial, data, size);
+	boost::asio::post(s_poolContext, std::move(job));
 }
 void TJF::disconnect(int serial)
 {

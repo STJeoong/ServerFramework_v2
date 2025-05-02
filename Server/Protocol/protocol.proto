@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+import "enum.proto";
+import "struct.proto";
+
+message pTimeSyncReq
+{
+	pTimestamp time = 1;
+}
+message pTimeSyncResp
+{
+	pRespCode rc = 1;
+}
+message pMoveReq
+{
+	pTimestamp time = 1;
+	int32 triIdx = 2;
+	pVec3 cur = 3;
+	pVec3 dest = 4;
+}

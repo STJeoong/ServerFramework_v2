@@ -118,6 +118,7 @@
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>../Framework/</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <DisableSpecificWarnings>4251</DisableSpecificWarnings>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -141,9 +142,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="enum.pb.cc" />
     <ClCompile Include="Handler.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="protocol.pb.cc" />
+    <ClCompile Include="struct.pb.cc" />
     <ClCompile Include="World.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -153,11 +157,18 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="config.json" />
+    <None Include="Protocol\enum.proto" />
+    <None Include="Protocol\protocol.bat" />
+    <None Include="Protocol\protocol.proto" />
+    <None Include="Protocol\struct.proto" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="enum.pb.h" />
     <ClInclude Include="Enums.h" />
     <ClInclude Include="Handler.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="protocol.pb.h" />
+    <ClInclude Include="struct.pb.h" />
     <ClInclude Include="Structs.h" />
     <ClInclude Include="World.h" />
   </ItemGroup>

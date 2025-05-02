@@ -23,3 +23,5 @@
 #include <format>
 
 #include <boost/asio.hpp>
+#include <nlohmann/json.hpp>
+#include <google/protobuf/type.pb.h>

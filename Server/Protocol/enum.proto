@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+enum pPacketID
+{
+	TIME_SYNC_REQ = 0;
+	MOVE_REQ = 1;
+	MOVE_RESP = 2;
+	MOVE_NOTIFY = 3;
+}
+enum pRespCode
+{
+	OK = 0;
+	NO = 1;
+}

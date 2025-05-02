@@ -4,7 +4,3 @@ enum class TimerEvent
 {
 	UPDATE_WORLD,
 };
-enum class NetworkID
-{
-	SERVER,
-};
