@@ -12,12 +12,14 @@ TCPClient::TCPClient(boost::asio::io_context& context, const std::string& ip, ui
 	_session->sock().async_connect(endpoint,
 		[this](const boost::system::error_code& err)
 		{
+			TJFEvent evt = {};
 			if (err)
-				std::cout << "connect failed : " << err.message() << '\n';
+			{
+				evt.evtType = TJFEventType::CONNECT_FAIL;
+				TJF::addEvent(evt);
+			}
 			else
 			{
-				std::cout << "connected\n";
-				TJFEvent evt = {};
 				evt.evtType = TJFEventType::CONNECT;
 				TJF::addEvent(evt);
 				_session->postRecv();
@@ -36,9 +38,7 @@ void TCPClient::send(int serial, char* data, int size)
 }
 void TCPClient::disconnect(int serial)
 {
-	if (_session->sock().is_open())
-		_session->sock().close();
-	this->handleDisconnect(serial);
+	_session->disconnect();
 }
 #pragma endregion
 

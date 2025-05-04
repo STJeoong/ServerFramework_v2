@@ -28,7 +28,6 @@ void TCPServer::handleDisconnect(int serial)
 	evt.evtType = TJFEventType::DISCONNECT;
 	evt.serial = serial;
 	TJF::addEvent(evt);
-	std::cout << serial << " 클라이언트 접속 종료\n";
 
 	this->postAccept(serial);
 }
@@ -38,9 +37,7 @@ void TCPServer::send(int serial, char* data, int size)
 }
 void TCPServer::disconnect(int serial)
 {
-	if (_sessions[serial]->sock().is_open())
-		_sessions[serial]->sock().close();
-	this->handleDisconnect(serial);
+	_sessions[serial]->disconnect();
 }
 #pragma endregion
 
@@ -58,7 +55,6 @@ void TCPServer::onAccept(const boost::system::error_code& err, Session* session)
 {
 	if (!err)
 	{
-		std::cout << session->serial() << " 클라이언트 접속 완료\n";
 		TJFEvent evt = {};
 		evt.evtType = TJFEventType::CONNECT;
 		evt.serial = session->serial();

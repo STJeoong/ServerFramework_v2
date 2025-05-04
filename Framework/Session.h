@@ -14,6 +14,7 @@ public:
 	int serial() const { return _serial; }
 	void postRecv();
 	void postSend(char* data, int size);
+	void disconnect();
 private:
 	void onSend(const boost::system::error_code& err);
 

@@ -12,12 +12,13 @@ void Session::postRecv()
 		{
 			if (err)
 			{
+				// 내가 먼저 disconnect하면 등록된 작업이 취소되면서 에러 핸들러 실행
+				// 따라서 disconnect()에서는 network->handleDisconnect를 호출할 필요 없음
+				// 만약 disconnect에서 network->handleDisconnect를 호출하게 된다면 disconnect 이벤트가 2번 발생함
 				if (err != boost::asio::error::eof)
 					std::cout << std::format("error : {}({})\n", err.message(), err.value());
 
-				if (_sock.is_open())
-					_sock.close();
-				_wIdx = _rIdx = 0;
+				this->disconnect();
 				_network->handleDisconnect(_serial);
 				return;
 			}
@@ -48,6 +49,14 @@ void Session::postSend(char* data, int size)
 	if (_q.size() > 1)
 		return;
 	boost::asio::async_write(_sock, boost::asio::buffer(data, size), std::bind(&Session::onSend, this, std::placeholders::_1));
+}
+void Session::disconnect()
+{
+	if (!_sock.is_open())
+		return;
+	_sock.shutdown(boost::asio::socket_base::shutdown_both);
+	_sock.close();
+	_rIdx = _wIdx = 0;
 }
 #pragma endregion
 
