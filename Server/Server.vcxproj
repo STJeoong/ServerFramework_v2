@@ -142,13 +142,14 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Client.cpp" />
     <ClCompile Include="enum.pb.cc" />
     <ClCompile Include="Handler.cpp" />
+    <ClCompile Include="Hero.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="Player.cpp" />
     <ClCompile Include="protocol.pb.cc" />
     <ClCompile Include="struct.pb.cc" />
-    <ClCompile Include="World.cpp" />
+    <ClCompile Include="Utils.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Framework\Framework.vcxproj">
@@ -163,14 +164,15 @@
     <None Include="Protocol\struct.proto" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Client.h" />
     <ClInclude Include="enum.pb.h" />
-    <ClInclude Include="Enums.h" />
+    <ClInclude Include="Hero.h" />
+    <ClInclude Include="HandlerEnums.h" />
     <ClInclude Include="Handler.h" />
-    <ClInclude Include="Player.h" />
     <ClInclude Include="protocol.pb.h" />
     <ClInclude Include="struct.pb.h" />
-    <ClInclude Include="Structs.h" />
-    <ClInclude Include="World.h" />
+    <ClInclude Include="HandlerStructs.h" />
+    <ClInclude Include="Utils.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

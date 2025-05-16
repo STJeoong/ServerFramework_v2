@@ -55,10 +55,12 @@ namespace protobuf {
 }  // namespace google
 
 enum pPacketID : int {
-  TIME_SYNC_REQ = 0,
-  MOVE_REQ = 1,
-  MOVE_RESP = 2,
-  MOVE_NOTIFY = 3,
+  MOVE_REQ = 0,
+  MOVE_RESP = 1,
+  MOVE_NOTIFY = 2,
+  WELCOME_NOTIFY = 3,
+  OBJ_ENTER_NOTIFY = 4,
+  OBJ_EXIT_NOTIFY = 5,
   pPacketID_INT_MIN_SENTINEL_DO_NOT_USE_ =
       std::numeric_limits<::int32_t>::min(),
   pPacketID_INT_MAX_SENTINEL_DO_NOT_USE_ =
@@ -68,8 +70,8 @@ enum pPacketID : int {
 bool pPacketID_IsValid(int value);
 extern const uint32_t pPacketID_internal_data_[];
 constexpr pPacketID pPacketID_MIN = static_cast<pPacketID>(0);
-constexpr pPacketID pPacketID_MAX = static_cast<pPacketID>(3);
-constexpr int pPacketID_ARRAYSIZE = 3 + 1;
+constexpr pPacketID pPacketID_MAX = static_cast<pPacketID>(5);
+constexpr int pPacketID_ARRAYSIZE = 5 + 1;
 const ::google::protobuf::EnumDescriptor*
 pPacketID_descriptor();
 template <typename T>
@@ -82,7 +84,7 @@ const std::string& pPacketID_Name(T value) {
 template <>
 inline const std::string& pPacketID_Name(pPacketID value) {
   return ::google::protobuf::internal::NameOfDenseEnum<pPacketID_descriptor,
-                                                 0, 3>(
+                                                 0, 5>(
       static_cast<int>(value));
 }
 inline bool pPacketID_Parse(absl::string_view name, pPacketID* value) {

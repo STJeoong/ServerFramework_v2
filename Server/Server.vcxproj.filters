@@ -18,19 +18,16 @@
     <Filter Include="소스 파일\Protocol">
       <UniqueIdentifier>{9c2cb4f3-a23b-41c6-9990-b44cdaae689b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="소스 파일\Protocol\Schema">
+      <UniqueIdentifier>{fe2ea9f2-8ff6-49d7-934c-b6e67154200a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="소스 파일\Handler">
+      <UniqueIdentifier>{09572e3d-98f5-4a63-b91d-b65c716bfeda}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
       <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="World.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="Handler.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="Player.cpp">
-      <Filter>소스 파일\Object</Filter>
     </ClCompile>
     <ClCompile Include="enum.pb.cc">
       <Filter>소스 파일\Protocol</Filter>
@@ -41,40 +38,37 @@
     <ClCompile Include="struct.pb.cc">
       <Filter>소스 파일\Protocol</Filter>
     </ClCompile>
+    <ClCompile Include="Handler.cpp">
+      <Filter>소스 파일\Handler</Filter>
+    </ClCompile>
+    <ClCompile Include="Hero.cpp">
+      <Filter>소스 파일\Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Client.cpp">
+      <Filter>소스 파일\Handler</Filter>
+    </ClCompile>
+    <ClCompile Include="Utils.cpp">
+      <Filter>소스 파일\Utils</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="config.json">
       <Filter>소스 파일</Filter>
     </None>
-    <None Include="Protocol\enum.proto">
-      <Filter>소스 파일\Protocol</Filter>
-    </None>
     <None Include="Protocol\protocol.bat">
-      <Filter>소스 파일\Protocol</Filter>
+      <Filter>소스 파일\Protocol\Schema</Filter>
+    </None>
+    <None Include="Protocol\enum.proto">
+      <Filter>소스 파일\Protocol\Schema</Filter>
     </None>
     <None Include="Protocol\protocol.proto">
-      <Filter>소스 파일\Protocol</Filter>
+      <Filter>소스 파일\Protocol\Schema</Filter>
     </None>
     <None Include="Protocol\struct.proto">
-      <Filter>소스 파일\Protocol</Filter>
+      <Filter>소스 파일\Protocol\Schema</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="World.h">
-      <Filter>소스 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Handler.h">
-      <Filter>소스 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Enums.h">
-      <Filter>소스 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Structs.h">
-      <Filter>소스 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Player.h">
-      <Filter>소스 파일\Object</Filter>
-    </ClInclude>
     <ClInclude Include="enum.pb.h">
       <Filter>소스 파일\Protocol</Filter>
     </ClInclude>
@@ -83,6 +77,24 @@
     </ClInclude>
     <ClInclude Include="struct.pb.h">
       <Filter>소스 파일\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="HandlerStructs.h">
+      <Filter>소스 파일\Handler</Filter>
+    </ClInclude>
+    <ClInclude Include="HandlerEnums.h">
+      <Filter>소스 파일\Handler</Filter>
+    </ClInclude>
+    <ClInclude Include="Handler.h">
+      <Filter>소스 파일\Handler</Filter>
+    </ClInclude>
+    <ClInclude Include="Hero.h">
+      <Filter>소스 파일\Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Client.h">
+      <Filter>소스 파일\Handler</Filter>
+    </ClInclude>
+    <ClInclude Include="Utils.h">
+      <Filter>소스 파일\Utils</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

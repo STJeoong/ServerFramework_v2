@@ -5,11 +5,12 @@
 #include <mutex>
 #include "INetwork.h"
 
+class EventContainer;
 class Session;
 class TCPServer : public INetwork
 {
 public:
-	TCPServer(boost::asio::io_context& context, const std::string& ip, uint16_t port, int maxSession);
+	TCPServer(boost::asio::io_context& context, EventContainer& container, const std::string& ip, uint16_t port, int maxSession);
 	~TCPServer();
 	// INetwork을(를) 통해 상속됨
 	virtual void send(int serial, char* data, int size) override;
@@ -21,6 +22,7 @@ private:
 
 	boost::asio::io_context& _context;
 	boost::asio::ip::tcp::acceptor _acceptor;
+	EventContainer& _container;
 	std::vector<Session*> _sessions;
 	std::queue<int> _q;
 	std::mutex _mtx;

@@ -77,6 +77,33 @@ struct pTimestampDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 pTimestampDefaultTypeInternal _pTimestamp_default_instance_;
+
+inline constexpr pObjInfo::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        pos_{nullptr},
+        forward_{nullptr},
+        id_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR pObjInfo::pObjInfo(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct pObjInfoDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR pObjInfoDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~pObjInfoDefaultTypeInternal() {}
+  union {
+    pObjInfo _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 pObjInfoDefaultTypeInternal _pObjInfo_default_instance_;
 static constexpr const ::_pb::EnumDescriptor**
     file_level_enum_descriptors_struct_2eproto = nullptr;
 static constexpr const ::_pb::ServiceDescriptor**
@@ -105,34 +132,52 @@ const ::uint32_t
         ~0u,  // no sizeof(Split)
         PROTOBUF_FIELD_OFFSET(::pTimestamp, _impl_.seconds_),
         PROTOBUF_FIELD_OFFSET(::pTimestamp, _impl_.nanos_),
+        PROTOBUF_FIELD_OFFSET(::pObjInfo, _impl_._has_bits_),
+        PROTOBUF_FIELD_OFFSET(::pObjInfo, _internal_metadata_),
+        ~0u,  // no _extensions_
+        ~0u,  // no _oneof_case_
+        ~0u,  // no _weak_field_map_
+        ~0u,  // no _inlined_string_donated_
+        ~0u,  // no _split_
+        ~0u,  // no sizeof(Split)
+        PROTOBUF_FIELD_OFFSET(::pObjInfo, _impl_.id_),
+        PROTOBUF_FIELD_OFFSET(::pObjInfo, _impl_.pos_),
+        PROTOBUF_FIELD_OFFSET(::pObjInfo, _impl_.forward_),
+        ~0u,
+        0,
+        1,
 };
 
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
         {0, -1, -1, sizeof(::pVec3)},
         {11, -1, -1, sizeof(::pTimestamp)},
+        {21, 32, -1, sizeof(::pObjInfo)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::_pVec3_default_instance_._instance,
     &::_pTimestamp_default_instance_._instance,
+    &::_pObjInfo_default_instance_._instance,
 };
 const char descriptor_table_protodef_struct_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
     "\n\014struct.proto\"(\n\005pVec3\022\t\n\001x\030\001 \001(\002\022\t\n\001y\030"
     "\002 \001(\002\022\t\n\001z\030\003 \001(\002\",\n\npTimestamp\022\017\n\007second"
-    "s\030\001 \001(\003\022\r\n\005nanos\030\002 \001(\005b\006proto3"
+    "s\030\001 \001(\003\022\r\n\005nanos\030\002 \001(\005\"D\n\010pObjInfo\022\n\n\002id"
+    "\030\001 \001(\005\022\023\n\003pos\030\002 \001(\0132\006.pVec3\022\027\n\007forward\030\003"
+    " \001(\0132\006.pVec3b\006proto3"
 };
 static ::absl::once_flag descriptor_table_struct_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_struct_2eproto = {
     false,
     false,
-    110,
+    180,
     descriptor_table_protodef_struct_2eproto,
     "struct.proto",
     &descriptor_table_struct_2eproto_once,
     nullptr,
     0,
-    2,
+    3,
     schemas,
     file_default_instances,
     TableStruct_struct_2eproto::offsets,
@@ -638,6 +683,333 @@ void pTimestamp::InternalSwap(pTimestamp* PROTOBUF_RESTRICT other) {
 }
 
 ::google::protobuf::Metadata pTimestamp::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class pObjInfo::_Internal {
+ public:
+  using HasBits =
+      decltype(std::declval<pObjInfo>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_._has_bits_);
+};
+
+pObjInfo::pObjInfo(::google::protobuf::Arena* arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:pObjInfo)
+}
+inline PROTOBUF_NDEBUG_INLINE pObjInfo::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility, ::google::protobuf::Arena* arena,
+    const Impl_& from, const ::pObjInfo& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0} {}
+
+pObjInfo::pObjInfo(
+    ::google::protobuf::Arena* arena,
+    const pObjInfo& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  pObjInfo* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.pos_ = (cached_has_bits & 0x00000001u) ? ::google::protobuf::Message::CopyConstruct<::pVec3>(
+                              arena, *from._impl_.pos_)
+                        : nullptr;
+  _impl_.forward_ = (cached_has_bits & 0x00000002u) ? ::google::protobuf::Message::CopyConstruct<::pVec3>(
+                              arena, *from._impl_.forward_)
+                        : nullptr;
+  _impl_.id_ = from._impl_.id_;
+
+  // @@protoc_insertion_point(copy_constructor:pObjInfo)
+}
+inline PROTOBUF_NDEBUG_INLINE pObjInfo::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility,
+    ::google::protobuf::Arena* arena)
+      : _cached_size_{0} {}
+
+inline void pObjInfo::SharedCtor(::_pb::Arena* arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char *>(&_impl_) +
+               offsetof(Impl_, pos_),
+           0,
+           offsetof(Impl_, id_) -
+               offsetof(Impl_, pos_) +
+               sizeof(Impl_::id_));
+}
+pObjInfo::~pObjInfo() {
+  // @@protoc_insertion_point(destructor:pObjInfo)
+  SharedDtor(*this);
+}
+inline void pObjInfo::SharedDtor(MessageLite& self) {
+  pObjInfo& this_ = static_cast<pObjInfo&>(self);
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  delete this_._impl_.pos_;
+  delete this_._impl_.forward_;
+  this_._impl_.~Impl_();
+}
+
+inline void* pObjInfo::PlacementNew_(const void*, void* mem,
+                                        ::google::protobuf::Arena* arena) {
+  return ::new (mem) pObjInfo(arena);
+}
+constexpr auto pObjInfo::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(pObjInfo),
+                                            alignof(pObjInfo));
+}
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::google::protobuf::internal::ClassDataFull pObjInfo::_class_data_ = {
+    ::google::protobuf::internal::ClassData{
+        &_pObjInfo_default_instance_._instance,
+        &_table_.header,
+        nullptr,  // OnDemandRegisterArenaDtor
+        nullptr,  // IsInitialized
+        &pObjInfo::MergeImpl,
+        ::google::protobuf::Message::GetNewImpl<pObjInfo>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        &pObjInfo::SharedDtor,
+        ::google::protobuf::Message::GetClearImpl<pObjInfo>(), &pObjInfo::ByteSizeLong,
+            &pObjInfo::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+        PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_._cached_size_),
+        false,
+    },
+    &pObjInfo::kDescriptorMethods,
+    &descriptor_table_struct_2eproto,
+    nullptr,  // tracker
+};
+const ::google::protobuf::internal::ClassData* pObjInfo::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(_class_data_.tc_table);
+  return _class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 3, 2, 0, 2> pObjInfo::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_._has_bits_),
+    0, // no _extensions_
+    3, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967288,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    3,  // num_field_entries
+    2,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    _class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::pObjInfo>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // int32 id = 1;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(pObjInfo, _impl_.id_), 63>(),
+     {8, 63, 0, PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.id_)}},
+    // .pVec3 pos = 2;
+    {::_pbi::TcParser::FastMtS1,
+     {18, 0, 0, PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.pos_)}},
+    // .pVec3 forward = 3;
+    {::_pbi::TcParser::FastMtS1,
+     {26, 1, 1, PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.forward_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // int32 id = 1;
+    {PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.id_), -1, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kInt32)},
+    // .pVec3 pos = 2;
+    {PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.pos_), _Internal::kHasBitsOffset + 0, 0,
+    (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .pVec3 forward = 3;
+    {PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.forward_), _Internal::kHasBitsOffset + 1, 1,
+    (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+  }}, {{
+    {::_pbi::TcParser::GetTable<::pVec3>()},
+    {::_pbi::TcParser::GetTable<::pVec3>()},
+  }}, {{
+  }},
+};
+
+PROTOBUF_NOINLINE void pObjInfo::Clear() {
+// @@protoc_insertion_point(message_clear_start:pObjInfo)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    if (cached_has_bits & 0x00000001u) {
+      ABSL_DCHECK(_impl_.pos_ != nullptr);
+      _impl_.pos_->Clear();
+    }
+    if (cached_has_bits & 0x00000002u) {
+      ABSL_DCHECK(_impl_.forward_ != nullptr);
+      _impl_.forward_->Clear();
+    }
+  }
+  _impl_.id_ = 0;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::uint8_t* pObjInfo::_InternalSerialize(
+            const MessageLite& base, ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) {
+          const pObjInfo& this_ = static_cast<const pObjInfo&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::uint8_t* pObjInfo::_InternalSerialize(
+            ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+          const pObjInfo& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(serialize_to_array_start:pObjInfo)
+          ::uint32_t cached_has_bits = 0;
+          (void)cached_has_bits;
+
+          // int32 id = 1;
+          if (this_._internal_id() != 0) {
+            target = ::google::protobuf::internal::WireFormatLite::
+                WriteInt32ToArrayWithField<1>(
+                    stream, this_._internal_id(), target);
+          }
+
+          cached_has_bits = this_._impl_._has_bits_[0];
+          // .pVec3 pos = 2;
+          if (cached_has_bits & 0x00000001u) {
+            target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+                2, *this_._impl_.pos_, this_._impl_.pos_->GetCachedSize(), target,
+                stream);
+          }
+
+          // .pVec3 forward = 3;
+          if (cached_has_bits & 0x00000002u) {
+            target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+                3, *this_._impl_.forward_, this_._impl_.forward_->GetCachedSize(), target,
+                stream);
+          }
+
+          if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+            target =
+                ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+                    this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+          }
+          // @@protoc_insertion_point(serialize_to_array_end:pObjInfo)
+          return target;
+        }
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::size_t pObjInfo::ByteSizeLong(const MessageLite& base) {
+          const pObjInfo& this_ = static_cast<const pObjInfo&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::size_t pObjInfo::ByteSizeLong() const {
+          const pObjInfo& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(message_byte_size_start:pObjInfo)
+          ::size_t total_size = 0;
+
+          ::uint32_t cached_has_bits = 0;
+          // Prevent compiler warnings about cached_has_bits being unused
+          (void)cached_has_bits;
+
+          ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+          cached_has_bits = this_._impl_._has_bits_[0];
+          if (cached_has_bits & 0x00000003u) {
+            // .pVec3 pos = 2;
+            if (cached_has_bits & 0x00000001u) {
+              total_size += 1 +
+                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.pos_);
+            }
+            // .pVec3 forward = 3;
+            if (cached_has_bits & 0x00000002u) {
+              total_size += 1 +
+                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.forward_);
+            }
+          }
+           {
+            // int32 id = 1;
+            if (this_._internal_id() != 0) {
+              total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+                  this_._internal_id());
+            }
+          }
+          return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                                     &this_._impl_._cached_size_);
+        }
+
+void pObjInfo::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::protobuf::MessageLite& from_msg) {
+  auto* const _this = static_cast<pObjInfo*>(&to_msg);
+  auto& from = static_cast<const pObjInfo&>(from_msg);
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:pObjInfo)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    if (cached_has_bits & 0x00000001u) {
+      ABSL_DCHECK(from._impl_.pos_ != nullptr);
+      if (_this->_impl_.pos_ == nullptr) {
+        _this->_impl_.pos_ =
+            ::google::protobuf::Message::CopyConstruct<::pVec3>(arena, *from._impl_.pos_);
+      } else {
+        _this->_impl_.pos_->MergeFrom(*from._impl_.pos_);
+      }
+    }
+    if (cached_has_bits & 0x00000002u) {
+      ABSL_DCHECK(from._impl_.forward_ != nullptr);
+      if (_this->_impl_.forward_ == nullptr) {
+        _this->_impl_.forward_ =
+            ::google::protobuf::Message::CopyConstruct<::pVec3>(arena, *from._impl_.forward_);
+      } else {
+        _this->_impl_.forward_->MergeFrom(*from._impl_.forward_);
+      }
+    }
+  }
+  if (from._internal_id() != 0) {
+    _this->_impl_.id_ = from._impl_.id_;
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void pObjInfo::CopyFrom(const pObjInfo& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:pObjInfo)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void pObjInfo::InternalSwap(pObjInfo* PROTOBUF_RESTRICT other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.id_)
+      + sizeof(pObjInfo::_impl_.id_)
+      - PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.pos_)>(
+          reinterpret_cast<char*>(&_impl_.pos_),
+          reinterpret_cast<char*>(&other->_impl_.pos_));
+}
+
+::google::protobuf::Metadata pObjInfo::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // @@protoc_insertion_point(namespace_scope)

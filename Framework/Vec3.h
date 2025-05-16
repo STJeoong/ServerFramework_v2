@@ -30,7 +30,6 @@ public:
 	Vec3& operator+=(const Vec3& other);
 	Vec3& operator-=(const Vec3& other);
 	bool operator==(const Vec3& other) const;
-	size_t operator()() const;
 
 
 	float& x;

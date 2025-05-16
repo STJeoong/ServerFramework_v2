@@ -30,6 +30,9 @@
     <Filter Include="소스 파일\Event">
       <UniqueIdentifier>{aa95fc6d-d6d8-4459-93dd-b8dfdf3f85b9}</UniqueIdentifier>
     </Filter>
+    <Filter Include="소스 파일\Map">
+      <UniqueIdentifier>{698c07e1-6f45-402d-a3d7-bc63eb2cc9e9}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TJF.cpp">
@@ -76,6 +79,18 @@
     </ClCompile>
     <ClCompile Include="EventContainer.cpp">
       <Filter>소스 파일\Event</Filter>
+    </ClCompile>
+    <ClCompile Include="Map.cpp">
+      <Filter>소스 파일\Map</Filter>
+    </ClCompile>
+    <ClCompile Include="AABB.cpp">
+      <Filter>소스 파일\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="BVHNode.cpp">
+      <Filter>소스 파일\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="NavMeshAgent.cpp">
+      <Filter>소스 파일\Navigation</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -168,6 +183,18 @@
     </ClInclude>
     <ClInclude Include="TJFEvent.h">
       <Filter>소스 파일\Event</Filter>
+    </ClInclude>
+    <ClInclude Include="Map.h">
+      <Filter>소스 파일\Map</Filter>
+    </ClInclude>
+    <ClInclude Include="AABB.h">
+      <Filter>소스 파일\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="BVHNode.h">
+      <Filter>소스 파일\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="NavMeshAgent.h">
+      <Filter>소스 파일\Navigation</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

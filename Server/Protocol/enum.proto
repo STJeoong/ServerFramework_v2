@@ -2,10 +2,12 @@ syntax = "proto3";
 
 enum pPacketID
 {
-	TIME_SYNC_REQ = 0;
-	MOVE_REQ = 1;
-	MOVE_RESP = 2;
-	MOVE_NOTIFY = 3;
+	MOVE_REQ = 0;
+	MOVE_RESP = 1;
+	MOVE_NOTIFY = 2;
+	WELCOME_NOTIFY = 3;
+	OBJ_ENTER_NOTIFY = 4;
+	OBJ_EXIT_NOTIFY = 5;
 }
 enum pRespCode
 {

@@ -3,8 +3,8 @@
 #include "TJF.h"
 
 #pragma region public
-Session::Session(int serial, INetwork* network, boost::asio::io_context& context)
-	: _serial(serial), _network(network), _sock(context) {}
+Session::Session(boost::asio::io_context& context, EventContainer& container, INetwork* network, int serial)
+	: _serial(serial), _network(network), _sock(context), _container(container) {}
 void Session::postRecv()
 {
 	_sock.async_read_some(boost::asio::buffer(_buf + _rIdx, Session::RECV_BUF_SIZE - _wIdx),
@@ -15,10 +15,11 @@ void Session::postRecv()
 				// 내가 먼저 disconnect하면 등록된 작업이 취소되면서 에러 핸들러 실행
 				// 따라서 disconnect()에서는 network->handleDisconnect를 호출할 필요 없음
 				// 만약 disconnect에서 network->handleDisconnect를 호출하게 된다면 disconnect 이벤트가 2번 발생함
-				if (err != boost::asio::error::eof)
-					std::cout << std::format("error : {}({})\n", err.message(), err.value());
-
-				this->disconnect();
+				_rIdx = _wIdx = 0;
+				TJFEvent evt = {};
+				evt.evtType = TJFEventType::DISCONNECT;
+				evt.serial = _serial;
+				_container.push(evt);
 				_network->handleDisconnect(_serial);
 				return;
 			}
@@ -32,7 +33,7 @@ void Session::postRecv()
 				evt.evtType = TJFEventType::RECV_DATA;
 				evt.serial = _serial;
 				evt.data = packet;
-				TJF::addEvent(evt);
+				_container.push(evt);
 				_rIdx += header->size;
 			}
 			if (_rIdx > 0)
@@ -52,11 +53,8 @@ void Session::postSend(char* data, int size)
 }
 void Session::disconnect()
 {
-	if (!_sock.is_open())
-		return;
-	_sock.shutdown(boost::asio::socket_base::shutdown_both);
-	_sock.close();
-	_rIdx = _wIdx = 0;
+	if (_sock.is_open())
+		_sock.close();
 }
 #pragma endregion
 

@@ -1,11 +1,11 @@
 {
-  "networkThreadCnt": 4,
+  "netThreadCnt": 4,
   "threadPoolCnt": 4,
   "fps" : 30,
-  "server": {
+  "netConfig": {
     "network": "server",
     "ip": "127.0.0.1",
     "port": 9090,
-    "maxSession": 1
+    "maxSession": 10
   }
 }

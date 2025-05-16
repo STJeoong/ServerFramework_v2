@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Object.h"
 #include "Component.h"
+#include "Map.h"
 
 
 #pragma region public
@@ -12,7 +13,7 @@ void Object::removeComponent(Component* component)
 	delete (*it);
 	_components.erase(it);
 }
-void Object::update(int dt)
+void Object::update(float dt)
 {
 	for (Component* comp : _components)
 		if (comp->enabled())

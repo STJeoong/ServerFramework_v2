@@ -32,16 +32,17 @@ static constexpr ::_pbi::MigrationSchema* schemas = nullptr;
 static constexpr ::_pb::Message* const* file_default_instances = nullptr;
 const char descriptor_table_protodef_enum_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
-    "\n\nenum.proto*L\n\tpPacketID\022\021\n\rTIME_SYNC_R"
-    "EQ\020\000\022\014\n\010MOVE_REQ\020\001\022\r\n\tMOVE_RESP\020\002\022\017\n\013MOV"
-    "E_NOTIFY\020\003*\033\n\tpRespCode\022\006\n\002OK\020\000\022\006\n\002NO\020\001b"
-    "\006proto3"
+    "\n\nenum.proto*x\n\tpPacketID\022\014\n\010MOVE_REQ\020\000\022"
+    "\r\n\tMOVE_RESP\020\001\022\017\n\013MOVE_NOTIFY\020\002\022\022\n\016WELCO"
+    "ME_NOTIFY\020\003\022\024\n\020OBJ_ENTER_NOTIFY\020\004\022\023\n\017OBJ"
+    "_EXIT_NOTIFY\020\005*\033\n\tpRespCode\022\006\n\002OK\020\000\022\006\n\002N"
+    "O\020\001b\006proto3"
 };
 static ::absl::once_flag descriptor_table_enum_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_enum_2eproto = {
     false,
     false,
-    127,
+    171,
     descriptor_table_protodef_enum_2eproto,
     "enum.proto",
     &descriptor_table_enum_2eproto_once,
@@ -59,9 +60,9 @@ const ::google::protobuf::EnumDescriptor* pPacketID_descriptor() {
   return file_level_enum_descriptors_enum_2eproto[0];
 }
 PROTOBUF_CONSTINIT const uint32_t pPacketID_internal_data_[] = {
-    262144u, 0u, };
+    393216u, 0u, };
 bool pPacketID_IsValid(int value) {
-  return 0 <= value && value <= 3;
+  return 0 <= value && value <= 5;
 }
 const ::google::protobuf::EnumDescriptor* pRespCode_descriptor() {
   ::google::protobuf::internal::AssignDescriptors(&descriptor_table_enum_2eproto);

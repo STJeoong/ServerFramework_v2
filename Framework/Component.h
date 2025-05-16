@@ -10,7 +10,7 @@ public:
 	bool enabled() const { return _enabled; }
 	void enabled(bool flag);
 protected:
-	virtual void update(int dt) {}
+	virtual void update(float dt) {}
 	virtual void onEnable() {}
 	virtual void onDisable() {}
 

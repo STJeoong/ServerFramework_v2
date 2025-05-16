@@ -14,6 +14,7 @@
 #include <utility>
 #include <cmath>
 #include <algorithm>
+#include <memory>
 
 #include <thread>
 #include <mutex>

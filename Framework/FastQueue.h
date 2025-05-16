@@ -132,9 +132,9 @@ inline void FastQueue<T>::reserve(int newCapacity)
 	for (int i = _popIdx; i < _popIdx + _size && i < _popIdx + newCapacity; ++i)
 	{
 		if (i >= _capacity)
-			_arr[i - _popIdx] = temp[i - _capacity];
+			_arr[i - _popIdx] = std::move(temp[i - _capacity]);
 		else
-			_arr[i - _popIdx] = temp[i];
+			_arr[i - _popIdx] = std::move(temp[i]);
 	}
 	_capacity = newCapacity;
 	_popIdx = 0;

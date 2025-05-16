@@ -51,6 +51,9 @@ struct TableStruct_struct_2eproto {
 };
 extern const ::google::protobuf::internal::DescriptorTable
     descriptor_table_struct_2eproto;
+class pObjInfo;
+struct pObjInfoDefaultTypeInternal;
+extern pObjInfoDefaultTypeInternal _pObjInfo_default_instance_;
 class pTimestamp;
 struct pTimestampDefaultTypeInternal;
 extern pTimestampDefaultTypeInternal _pTimestamp_default_instance_;
@@ -482,6 +485,231 @@ class pTimestamp final : public ::google::protobuf::Message
   union { Impl_ _impl_; };
   friend struct ::TableStruct_struct_2eproto;
 };
+// -------------------------------------------------------------------
+
+class pObjInfo final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:pObjInfo) */ {
+ public:
+  inline pObjInfo() : pObjInfo(nullptr) {}
+  ~pObjInfo() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(pObjInfo* msg, std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(pObjInfo));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR pObjInfo(
+      ::google::protobuf::internal::ConstantInitialized);
+
+  inline pObjInfo(const pObjInfo& from) : pObjInfo(nullptr, from) {}
+  inline pObjInfo(pObjInfo&& from) noexcept
+      : pObjInfo(nullptr, std::move(from)) {}
+  inline pObjInfo& operator=(const pObjInfo& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline pObjInfo& operator=(pObjInfo&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const pObjInfo& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const pObjInfo* internal_default_instance() {
+    return reinterpret_cast<const pObjInfo*>(
+        &_pObjInfo_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 2;
+  friend void swap(pObjInfo& a, pObjInfo& b) { a.Swap(&b); }
+  inline void Swap(pObjInfo* other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(pObjInfo* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  pObjInfo* New(::google::protobuf::Arena* arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<pObjInfo>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const pObjInfo& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const pObjInfo& from) { pObjInfo::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(
+      ::google::protobuf::MessageLite& to_msg,
+      const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* _InternalSerialize(
+      const MessageLite& msg, ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(pObjInfo* other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(
+      ::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "pObjInfo"; }
+
+ protected:
+  explicit pObjInfo(::google::protobuf::Arena* arena);
+  pObjInfo(::google::protobuf::Arena* arena, const pObjInfo& from);
+  pObjInfo(::google::protobuf::Arena* arena, pObjInfo&& from) noexcept
+      : pObjInfo(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* GetClassData() const PROTOBUF_FINAL;
+  static void* PlacementNew_(const void*, void* mem,
+                             ::google::protobuf::Arena* arena);
+  static constexpr auto InternalNewImpl_();
+  static const ::google::protobuf::internal::ClassDataFull _class_data_;
+
+ public:
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kPosFieldNumber = 2,
+    kForwardFieldNumber = 3,
+    kIdFieldNumber = 1,
+  };
+  // .pVec3 pos = 2;
+  bool has_pos() const;
+  void clear_pos() ;
+  const ::pVec3& pos() const;
+  PROTOBUF_NODISCARD ::pVec3* release_pos();
+  ::pVec3* mutable_pos();
+  void set_allocated_pos(::pVec3* value);
+  void unsafe_arena_set_allocated_pos(::pVec3* value);
+  ::pVec3* unsafe_arena_release_pos();
+
+  private:
+  const ::pVec3& _internal_pos() const;
+  ::pVec3* _internal_mutable_pos();
+
+  public:
+  // .pVec3 forward = 3;
+  bool has_forward() const;
+  void clear_forward() ;
+  const ::pVec3& forward() const;
+  PROTOBUF_NODISCARD ::pVec3* release_forward();
+  ::pVec3* mutable_forward();
+  void set_allocated_forward(::pVec3* value);
+  void unsafe_arena_set_allocated_forward(::pVec3* value);
+  ::pVec3* unsafe_arena_release_forward();
+
+  private:
+  const ::pVec3& _internal_forward() const;
+  ::pVec3* _internal_mutable_forward();
+
+  public:
+  // int32 id = 1;
+  void clear_id() ;
+  ::int32_t id() const;
+  void set_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_id() const;
+  void _internal_set_id(::int32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:pObjInfo)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<
+      2, 3, 2,
+      0, 2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(
+        ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena);
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena, const Impl_& from,
+                          const pObjInfo& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::pVec3* pos_;
+    ::pVec3* forward_;
+    ::int32_t id_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_struct_2eproto;
+};
 
 // ===================================================================
 
@@ -611,6 +839,224 @@ inline ::int32_t pTimestamp::_internal_nanos() const {
 inline void pTimestamp::_internal_set_nanos(::int32_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.nanos_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// pObjInfo
+
+// int32 id = 1;
+inline void pObjInfo::clear_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.id_ = 0;
+}
+inline ::int32_t pObjInfo::id() const {
+  // @@protoc_insertion_point(field_get:pObjInfo.id)
+  return _internal_id();
+}
+inline void pObjInfo::set_id(::int32_t value) {
+  _internal_set_id(value);
+  // @@protoc_insertion_point(field_set:pObjInfo.id)
+}
+inline ::int32_t pObjInfo::_internal_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.id_;
+}
+inline void pObjInfo::_internal_set_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.id_ = value;
+}
+
+// .pVec3 pos = 2;
+inline bool pObjInfo::has_pos() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  PROTOBUF_ASSUME(!value || _impl_.pos_ != nullptr);
+  return value;
+}
+inline void pObjInfo::clear_pos() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.pos_ != nullptr) _impl_.pos_->Clear();
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline const ::pVec3& pObjInfo::_internal_pos() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::pVec3* p = _impl_.pos_;
+  return p != nullptr ? *p : reinterpret_cast<const ::pVec3&>(::_pVec3_default_instance_);
+}
+inline const ::pVec3& pObjInfo::pos() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:pObjInfo.pos)
+  return _internal_pos();
+}
+inline void pObjInfo::unsafe_arena_set_allocated_pos(::pVec3* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.pos_);
+  }
+  _impl_.pos_ = reinterpret_cast<::pVec3*>(value);
+  if (value != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000001u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000001u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:pObjInfo.pos)
+}
+inline ::pVec3* pObjInfo::release_pos() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  _impl_._has_bits_[0] &= ~0x00000001u;
+  ::pVec3* released = _impl_.pos_;
+  _impl_.pos_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::pVec3* pObjInfo::unsafe_arena_release_pos() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:pObjInfo.pos)
+
+  _impl_._has_bits_[0] &= ~0x00000001u;
+  ::pVec3* temp = _impl_.pos_;
+  _impl_.pos_ = nullptr;
+  return temp;
+}
+inline ::pVec3* pObjInfo::_internal_mutable_pos() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.pos_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::pVec3>(GetArena());
+    _impl_.pos_ = reinterpret_cast<::pVec3*>(p);
+  }
+  return _impl_.pos_;
+}
+inline ::pVec3* pObjInfo::mutable_pos() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  ::pVec3* _msg = _internal_mutable_pos();
+  // @@protoc_insertion_point(field_mutable:pObjInfo.pos)
+  return _msg;
+}
+inline void pObjInfo::set_allocated_pos(::pVec3* value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete (_impl_.pos_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = (value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    _impl_._has_bits_[0] |= 0x00000001u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000001u;
+  }
+
+  _impl_.pos_ = reinterpret_cast<::pVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:pObjInfo.pos)
+}
+
+// .pVec3 forward = 3;
+inline bool pObjInfo::has_forward() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  PROTOBUF_ASSUME(!value || _impl_.forward_ != nullptr);
+  return value;
+}
+inline void pObjInfo::clear_forward() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.forward_ != nullptr) _impl_.forward_->Clear();
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline const ::pVec3& pObjInfo::_internal_forward() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::pVec3* p = _impl_.forward_;
+  return p != nullptr ? *p : reinterpret_cast<const ::pVec3&>(::_pVec3_default_instance_);
+}
+inline const ::pVec3& pObjInfo::forward() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:pObjInfo.forward)
+  return _internal_forward();
+}
+inline void pObjInfo::unsafe_arena_set_allocated_forward(::pVec3* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.forward_);
+  }
+  _impl_.forward_ = reinterpret_cast<::pVec3*>(value);
+  if (value != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000002u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000002u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:pObjInfo.forward)
+}
+inline ::pVec3* pObjInfo::release_forward() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  _impl_._has_bits_[0] &= ~0x00000002u;
+  ::pVec3* released = _impl_.forward_;
+  _impl_.forward_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::pVec3* pObjInfo::unsafe_arena_release_forward() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:pObjInfo.forward)
+
+  _impl_._has_bits_[0] &= ~0x00000002u;
+  ::pVec3* temp = _impl_.forward_;
+  _impl_.forward_ = nullptr;
+  return temp;
+}
+inline ::pVec3* pObjInfo::_internal_mutable_forward() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.forward_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::pVec3>(GetArena());
+    _impl_.forward_ = reinterpret_cast<::pVec3*>(p);
+  }
+  return _impl_.forward_;
+}
+inline ::pVec3* pObjInfo::mutable_forward() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  ::pVec3* _msg = _internal_mutable_forward();
+  // @@protoc_insertion_point(field_mutable:pObjInfo.forward)
+  return _msg;
+}
+inline void pObjInfo::set_allocated_forward(::pVec3* value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete (_impl_.forward_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = (value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    _impl_._has_bits_[0] |= 0x00000002u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000002u;
+  }
+
+  _impl_.forward_ = reinterpret_cast<::pVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:pObjInfo.forward)
 }
 
 #ifdef __GNUC__

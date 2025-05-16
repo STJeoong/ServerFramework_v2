@@ -4,12 +4,12 @@
 #include "TJF.h"
 
 #pragma region public
-TCPServer::TCPServer(boost::asio::io_context& context, const std::string& ip, uint16_t port, int maxSession)
-	: _context(context), _acceptor(context, boost::asio::ip::tcp::endpoint(boost::asio::ip::make_address(ip), port))
+TCPServer::TCPServer(boost::asio::io_context& context, EventContainer& container, const std::string& ip, uint16_t port, int maxSession)
+	: _context(context), _container(container), _acceptor(context, boost::asio::ip::tcp::endpoint(boost::asio::ip::make_address(ip), port))
 {
 	for (int i = 0; i < maxSession; ++i)
 	{
-		Session* session = new Session(i, this, context);
+		Session* session = new Session(context, container, this, i);
 		_sessions.push_back(session);
 		if (i == 0)
 			this->postAccept(i);
@@ -24,11 +24,7 @@ TCPServer::~TCPServer()
 }
 void TCPServer::handleDisconnect(int serial)
 {
-	TJFEvent evt = {};
-	evt.evtType = TJFEventType::DISCONNECT;
-	evt.serial = serial;
-	TJF::addEvent(evt);
-
+	_sessions[serial]->disconnect();
 	this->postAccept(serial);
 }
 void TCPServer::send(int serial, char* data, int size)
@@ -53,20 +49,26 @@ void TCPServer::postAccept(int serial)
 }
 void TCPServer::onAccept(const boost::system::error_code& err, Session* session)
 {
-	if (!err)
+	if (err)
 	{
-		TJFEvent evt = {};
-		evt.evtType = TJFEventType::CONNECT;
-		evt.serial = session->serial();
-		TJF::addEvent(evt);
-		session->postRecv();
-	}
-
-	std::lock_guard<std::mutex> lock(_mtx);
-	_q.pop();
-	if (_q.empty())
+		_acceptor.async_accept(session->sock(),
+			std::bind(&TCPServer::onAccept, this, std::placeholders::_1, session));
 		return;
-	int serial = _q.front();
+	}
+	TJFEvent evt = {};
+	evt.evtType = TJFEventType::CONNECT;
+	evt.serial = session->serial();
+	_container.push(evt);
+	session->postRecv();
+
+	int serial = 0;
+	{
+		std::lock_guard<std::mutex> lock(_mtx);
+		_q.pop();
+		if (_q.empty())
+			return;
+		serial = _q.front();
+	}
 	_acceptor.async_accept(_sessions[serial]->sock(),
 		std::bind(&TCPServer::onAccept, this, std::placeholders::_1, _sessions[serial]));
 }

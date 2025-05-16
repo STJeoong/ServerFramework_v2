@@ -3,13 +3,9 @@ syntax = "proto3";
 import "enum.proto";
 import "struct.proto";
 
-message pTimeSyncReq
+message pWelcomeNotify
 {
-	pTimestamp time = 1;
-}
-message pTimeSyncResp
-{
-	pRespCode rc = 1;
+	pObjInfo info = 1;
 }
 message pMoveReq
 {
@@ -17,4 +13,23 @@ message pMoveReq
 	int32 triIdx = 2;
 	pVec3 cur = 3;
 	pVec3 dest = 4;
+}
+message pMoveResp
+{
+	pRespCode rc = 1;
+}
+message pMoveNotify
+{
+	int32 id = 1;
+	int32 triIdx = 2;
+	pVec3 cur = 3;
+	pVec3 dest = 4;
+}
+message pObjEnterNotify
+{
+	pObjInfo info = 1;
+}
+message pObjExitNotify
+{
+	int32 id = 1;
 }

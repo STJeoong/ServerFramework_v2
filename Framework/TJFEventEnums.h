@@ -2,6 +2,7 @@
 enum class TJFEventType
 {
 	CONNECT,
+	CONNECT_FAIL,
 	DISCONNECT,
 	RECV_DATA,
 	TIMER,

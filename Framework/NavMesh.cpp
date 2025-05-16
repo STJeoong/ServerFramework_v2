@@ -32,7 +32,7 @@ NavMesh::NavMesh(const std::string& fileName)
 	}
 	this->connectTriangles();
 }
-bool NavMesh::findPath(int startTri, const Vec3& start, int endTri, const Vec3& end, std::vector<Vec3>& path, std::vector<int>& pathTri)
+bool NavMesh::findPath(int startTri, const Vec3& start, int endTri, const Vec3& end, std::vector<Vec3>& path, std::vector<int>& pathTri) const
 {
 	if (startTri == endTri)
 	{
@@ -104,7 +104,7 @@ bool NavMesh::findPath(int startTri, const Vec3& start, int endTri, const Vec3& 
 
 
 #pragma region private
-void NavMesh::ssfa(std::vector<Vec3>& path, const std::vector<int>& pathTri, const std::vector<std::pair<Vec3, Vec3>>& points, const Vec3& start, const Vec3& end)
+void NavMesh::ssfa(std::vector<Vec3>& path, const std::vector<int>& pathTri, const std::vector<std::pair<Vec3, Vec3>>& points, const Vec3& start, const Vec3& end) const
 {
 	path.push_back(start);
 	Vec3 cur = start;
@@ -160,7 +160,7 @@ void NavMesh::ssfa(std::vector<Vec3>& path, const std::vector<int>& pathTri, con
 	this->makeWayPoint(path, { cur,end }, { pathTri.begin() + idx, pathTri.end() });
 	path.push_back(end);
 }
-void NavMesh::compress(std::vector<Vec3>& path, std::vector<int>& pathTri)
+void NavMesh::compress(std::vector<Vec3>& path, std::vector<int>& pathTri) const
 {
 	auto pathIt = path.begin();
 	auto triIt = pathTri.begin();
@@ -178,7 +178,7 @@ void NavMesh::compress(std::vector<Vec3>& path, std::vector<int>& pathTri)
 		}
 	}
 }
-void NavMesh::makeWayPoint(std::vector<Vec3>& path, const LineSegment& line, std::span<const int> pathTri)
+void NavMesh::makeWayPoint(std::vector<Vec3>& path, const LineSegment& line, std::span<const int> pathTri) const
 {
 	for (int i = 0; i < pathTri.size() - 1; ++i)
 	{
@@ -196,7 +196,7 @@ void NavMesh::makeWayPoint(std::vector<Vec3>& path, const LineSegment& line, std
 			path.push_back(border.closestPoint(projectedLine));
 	}
 }
-LineSegment NavMesh::calcBorder(const Triangle& a, const Triangle& b)
+LineSegment NavMesh::calcBorder(const Triangle& a, const Triangle& b) const
 {
 	Vec3 v[2];
 	int idx = 0;
@@ -208,7 +208,7 @@ LineSegment NavMesh::calcBorder(const Triangle& a, const Triangle& b)
 				v[idx++] = _verts[idxA[i]];
 	return { v[0], v[1] };
 }
-void NavMesh::calcLeftRight(const Triangle& a, const Triangle& b, Vec3& left, Vec3& right)
+void NavMesh::calcLeftRight(const Triangle& a, const Triangle& b, Vec3& left, Vec3& right) const
 {
 	LineSegment portal = this->calcBorder(a, b);
 	left = portal.from();
