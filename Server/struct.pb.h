@@ -633,11 +633,13 @@ class pObjInfo final : public ::google::protobuf::Message
 
   // accessors -------------------------------------------------------
   enum : int {
-    kPosFieldNumber = 2,
-    kForwardFieldNumber = 3,
+    kPosFieldNumber = 3,
+    kDestFieldNumber = 4,
+    kForwardFieldNumber = 5,
     kIdFieldNumber = 1,
+    kTriIdxFieldNumber = 2,
   };
-  // .pVec3 pos = 2;
+  // .pVec3 pos = 3;
   bool has_pos() const;
   void clear_pos() ;
   const ::pVec3& pos() const;
@@ -652,7 +654,22 @@ class pObjInfo final : public ::google::protobuf::Message
   ::pVec3* _internal_mutable_pos();
 
   public:
-  // .pVec3 forward = 3;
+  // .pVec3 dest = 4;
+  bool has_dest() const;
+  void clear_dest() ;
+  const ::pVec3& dest() const;
+  PROTOBUF_NODISCARD ::pVec3* release_dest();
+  ::pVec3* mutable_dest();
+  void set_allocated_dest(::pVec3* value);
+  void unsafe_arena_set_allocated_dest(::pVec3* value);
+  ::pVec3* unsafe_arena_release_dest();
+
+  private:
+  const ::pVec3& _internal_dest() const;
+  ::pVec3* _internal_mutable_dest();
+
+  public:
+  // .pVec3 forward = 5;
   bool has_forward() const;
   void clear_forward() ;
   const ::pVec3& forward() const;
@@ -677,12 +694,22 @@ class pObjInfo final : public ::google::protobuf::Message
   void _internal_set_id(::int32_t value);
 
   public:
+  // int32 triIdx = 2;
+  void clear_triidx() ;
+  ::int32_t triidx() const;
+  void set_triidx(::int32_t value);
+
+  private:
+  ::int32_t _internal_triidx() const;
+  void _internal_set_triidx(::int32_t value);
+
+  public:
   // @@protoc_insertion_point(class_scope:pObjInfo)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      2, 3, 2,
+      3, 5, 3,
       0, 2>
       _table_;
 
@@ -703,8 +730,10 @@ class pObjInfo final : public ::google::protobuf::Message
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::pVec3* pos_;
+    ::pVec3* dest_;
     ::pVec3* forward_;
     ::int32_t id_;
+    ::int32_t triidx_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -867,7 +896,29 @@ inline void pObjInfo::_internal_set_id(::int32_t value) {
   _impl_.id_ = value;
 }
 
-// .pVec3 pos = 2;
+// int32 triIdx = 2;
+inline void pObjInfo::clear_triidx() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.triidx_ = 0;
+}
+inline ::int32_t pObjInfo::triidx() const {
+  // @@protoc_insertion_point(field_get:pObjInfo.triIdx)
+  return _internal_triidx();
+}
+inline void pObjInfo::set_triidx(::int32_t value) {
+  _internal_set_triidx(value);
+  // @@protoc_insertion_point(field_set:pObjInfo.triIdx)
+}
+inline ::int32_t pObjInfo::_internal_triidx() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.triidx_;
+}
+inline void pObjInfo::_internal_set_triidx(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.triidx_ = value;
+}
+
+// .pVec3 pos = 3;
 inline bool pObjInfo::has_pos() const {
   bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
   PROTOBUF_ASSUME(!value || _impl_.pos_ != nullptr);
@@ -963,16 +1014,112 @@ inline void pObjInfo::set_allocated_pos(::pVec3* value) {
   // @@protoc_insertion_point(field_set_allocated:pObjInfo.pos)
 }
 
-// .pVec3 forward = 3;
-inline bool pObjInfo::has_forward() const {
+// .pVec3 dest = 4;
+inline bool pObjInfo::has_dest() const {
   bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  PROTOBUF_ASSUME(!value || _impl_.dest_ != nullptr);
+  return value;
+}
+inline void pObjInfo::clear_dest() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.dest_ != nullptr) _impl_.dest_->Clear();
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline const ::pVec3& pObjInfo::_internal_dest() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::pVec3* p = _impl_.dest_;
+  return p != nullptr ? *p : reinterpret_cast<const ::pVec3&>(::_pVec3_default_instance_);
+}
+inline const ::pVec3& pObjInfo::dest() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:pObjInfo.dest)
+  return _internal_dest();
+}
+inline void pObjInfo::unsafe_arena_set_allocated_dest(::pVec3* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.dest_);
+  }
+  _impl_.dest_ = reinterpret_cast<::pVec3*>(value);
+  if (value != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000002u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000002u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:pObjInfo.dest)
+}
+inline ::pVec3* pObjInfo::release_dest() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  _impl_._has_bits_[0] &= ~0x00000002u;
+  ::pVec3* released = _impl_.dest_;
+  _impl_.dest_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::pVec3* pObjInfo::unsafe_arena_release_dest() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:pObjInfo.dest)
+
+  _impl_._has_bits_[0] &= ~0x00000002u;
+  ::pVec3* temp = _impl_.dest_;
+  _impl_.dest_ = nullptr;
+  return temp;
+}
+inline ::pVec3* pObjInfo::_internal_mutable_dest() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.dest_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::pVec3>(GetArena());
+    _impl_.dest_ = reinterpret_cast<::pVec3*>(p);
+  }
+  return _impl_.dest_;
+}
+inline ::pVec3* pObjInfo::mutable_dest() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  ::pVec3* _msg = _internal_mutable_dest();
+  // @@protoc_insertion_point(field_mutable:pObjInfo.dest)
+  return _msg;
+}
+inline void pObjInfo::set_allocated_dest(::pVec3* value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete (_impl_.dest_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = (value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    _impl_._has_bits_[0] |= 0x00000002u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000002u;
+  }
+
+  _impl_.dest_ = reinterpret_cast<::pVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:pObjInfo.dest)
+}
+
+// .pVec3 forward = 5;
+inline bool pObjInfo::has_forward() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000004u) != 0;
   PROTOBUF_ASSUME(!value || _impl_.forward_ != nullptr);
   return value;
 }
 inline void pObjInfo::clear_forward() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.forward_ != nullptr) _impl_.forward_->Clear();
-  _impl_._has_bits_[0] &= ~0x00000002u;
+  _impl_._has_bits_[0] &= ~0x00000004u;
 }
 inline const ::pVec3& pObjInfo::_internal_forward() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -990,16 +1137,16 @@ inline void pObjInfo::unsafe_arena_set_allocated_forward(::pVec3* value) {
   }
   _impl_.forward_ = reinterpret_cast<::pVec3*>(value);
   if (value != nullptr) {
-    _impl_._has_bits_[0] |= 0x00000002u;
+    _impl_._has_bits_[0] |= 0x00000004u;
   } else {
-    _impl_._has_bits_[0] &= ~0x00000002u;
+    _impl_._has_bits_[0] &= ~0x00000004u;
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:pObjInfo.forward)
 }
 inline ::pVec3* pObjInfo::release_forward() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  _impl_._has_bits_[0] &= ~0x00000002u;
+  _impl_._has_bits_[0] &= ~0x00000004u;
   ::pVec3* released = _impl_.forward_;
   _impl_.forward_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -1019,7 +1166,7 @@ inline ::pVec3* pObjInfo::unsafe_arena_release_forward() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:pObjInfo.forward)
 
-  _impl_._has_bits_[0] &= ~0x00000002u;
+  _impl_._has_bits_[0] &= ~0x00000004u;
   ::pVec3* temp = _impl_.forward_;
   _impl_.forward_ = nullptr;
   return temp;
@@ -1033,7 +1180,7 @@ inline ::pVec3* pObjInfo::_internal_mutable_forward() {
   return _impl_.forward_;
 }
 inline ::pVec3* pObjInfo::mutable_forward() ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_._has_bits_[0] |= 0x00000004u;
   ::pVec3* _msg = _internal_mutable_forward();
   // @@protoc_insertion_point(field_mutable:pObjInfo.forward)
   return _msg;
@@ -1050,9 +1197,9 @@ inline void pObjInfo::set_allocated_forward(::pVec3* value) {
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    _impl_._has_bits_[0] |= 0x00000002u;
+    _impl_._has_bits_[0] |= 0x00000004u;
   } else {
-    _impl_._has_bits_[0] &= ~0x00000002u;
+    _impl_._has_bits_[0] &= ~0x00000004u;
   }
 
   _impl_.forward_ = reinterpret_cast<::pVec3*>(value);

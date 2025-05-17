@@ -1,4 +1,5 @@
 #pragma once
+#include <stdexcept>
 /// <summary>
 /// FastVector vs std::vector
 /// 1¾ï°³ push_back => 1650ms vs 8195ms
@@ -35,6 +36,10 @@ public:
 	T* raw() { return _arr; }
 	const T& operator[](int idx) const;
 	const T* raw() const { return _arr; }
+	T* begin() { return _arr; }
+	const T* begin() const { return _arr; }
+	T* end() { return _arr + _size; }
+	const T* end() const { return _arr + _size; }
 private:
 	T* _arr = nullptr;
 	int _capacity = 0;

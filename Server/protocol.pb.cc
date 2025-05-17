@@ -103,34 +103,6 @@ struct pMoveReqDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 pMoveReqDefaultTypeInternal _pMoveReq_default_instance_;
 
-inline constexpr pMoveNotify::Impl_::Impl_(
-    ::_pbi::ConstantInitialized) noexcept
-      : _cached_size_{0},
-        cur_{nullptr},
-        dest_{nullptr},
-        id_{0},
-        triidx_{0} {}
-
-template <typename>
-PROTOBUF_CONSTEXPR pMoveNotify::pMoveNotify(::_pbi::ConstantInitialized)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(_class_data_.base()),
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(),
-#endif  // PROTOBUF_CUSTOM_VTABLE
-      _impl_(::_pbi::ConstantInitialized()) {
-}
-struct pMoveNotifyDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR pMoveNotifyDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~pMoveNotifyDefaultTypeInternal() {}
-  union {
-    pMoveNotify _instance;
-  };
-};
-
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 pMoveNotifyDefaultTypeInternal _pMoveNotify_default_instance_;
-
 inline constexpr pWelcomeNotify::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -180,6 +152,31 @@ struct pObjEnterNotifyDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 pObjEnterNotifyDefaultTypeInternal _pObjEnterNotify_default_instance_;
+
+inline constexpr pMoveNotify::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        info_{nullptr} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR pMoveNotify::pMoveNotify(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct pMoveNotifyDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR pMoveNotifyDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~pMoveNotifyDefaultTypeInternal() {}
+  union {
+    pMoveNotify _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 pMoveNotifyDefaultTypeInternal _pMoveNotify_default_instance_;
 static constexpr const ::_pb::EnumDescriptor**
     file_level_enum_descriptors_protocol_2eproto = nullptr;
 static constexpr const ::_pb::ServiceDescriptor**
@@ -230,14 +227,8 @@ const ::uint32_t
         ~0u,  // no _inlined_string_donated_
         ~0u,  // no _split_
         ~0u,  // no sizeof(Split)
-        PROTOBUF_FIELD_OFFSET(::pMoveNotify, _impl_.id_),
-        PROTOBUF_FIELD_OFFSET(::pMoveNotify, _impl_.triidx_),
-        PROTOBUF_FIELD_OFFSET(::pMoveNotify, _impl_.cur_),
-        PROTOBUF_FIELD_OFFSET(::pMoveNotify, _impl_.dest_),
-        ~0u,
-        ~0u,
+        PROTOBUF_FIELD_OFFSET(::pMoveNotify, _impl_.info_),
         0,
-        1,
         PROTOBUF_FIELD_OFFSET(::pObjEnterNotify, _impl_._has_bits_),
         PROTOBUF_FIELD_OFFSET(::pObjEnterNotify, _internal_metadata_),
         ~0u,  // no _extensions_
@@ -264,9 +255,9 @@ static const ::_pbi::MigrationSchema
         {0, 9, -1, sizeof(::pWelcomeNotify)},
         {10, 22, -1, sizeof(::pMoveReq)},
         {26, -1, -1, sizeof(::pMoveResp)},
-        {35, 47, -1, sizeof(::pMoveNotify)},
-        {51, 60, -1, sizeof(::pObjEnterNotify)},
-        {61, -1, -1, sizeof(::pObjExitNotify)},
+        {35, 44, -1, sizeof(::pMoveNotify)},
+        {45, 54, -1, sizeof(::pObjEnterNotify)},
+        {55, -1, -1, sizeof(::pObjExitNotify)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::_pWelcomeNotify_default_instance_._instance,
@@ -283,11 +274,10 @@ const char descriptor_table_protodef_protocol_2eproto[] ABSL_ATTRIBUTE_SECTION_V
     "jInfo\"`\n\010pMoveReq\022\031\n\004time\030\001 \001(\0132\013.pTimes"
     "tamp\022\016\n\006triIdx\030\002 \001(\005\022\023\n\003cur\030\003 \001(\0132\006.pVec"
     "3\022\024\n\004dest\030\004 \001(\0132\006.pVec3\"#\n\tpMoveResp\022\026\n\002"
-    "rc\030\001 \001(\0162\n.pRespCode\"T\n\013pMoveNotify\022\n\n\002i"
-    "d\030\001 \001(\005\022\016\n\006triIdx\030\002 \001(\005\022\023\n\003cur\030\003 \001(\0132\006.p"
-    "Vec3\022\024\n\004dest\030\004 \001(\0132\006.pVec3\"*\n\017pObjEnterN"
-    "otify\022\027\n\004info\030\001 \001(\0132\t.pObjInfo\"\034\n\016pObjEx"
-    "itNotify\022\n\n\002id\030\001 \001(\005b\006proto3"
+    "rc\030\001 \001(\0162\n.pRespCode\"&\n\013pMoveNotify\022\027\n\004i"
+    "nfo\030\001 \001(\0132\t.pObjInfo\"*\n\017pObjEnterNotify\022"
+    "\027\n\004info\030\001 \001(\0132\t.pObjInfo\"\034\n\016pObjExitNoti"
+    "fy\022\n\n\002id\030\001 \001(\005b\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_protocol_2eproto_deps[2] =
     {
@@ -298,7 +288,7 @@ static ::absl::once_flag descriptor_table_protocol_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_protocol_2eproto = {
     false,
     false,
-    388,
+    342,
     descriptor_table_protodef_protocol_2eproto,
     "protocol.proto",
     &descriptor_table_protocol_2eproto_once,
@@ -1160,15 +1150,10 @@ class pMoveNotify::_Internal {
       8 * PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_._has_bits_);
 };
 
-void pMoveNotify::clear_cur() {
+void pMoveNotify::clear_info() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (_impl_.cur_ != nullptr) _impl_.cur_->Clear();
+  if (_impl_.info_ != nullptr) _impl_.info_->Clear();
   _impl_._has_bits_[0] &= ~0x00000001u;
-}
-void pMoveNotify::clear_dest() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (_impl_.dest_ != nullptr) _impl_.dest_->Clear();
-  _impl_._has_bits_[0] &= ~0x00000002u;
 }
 pMoveNotify::pMoveNotify(::google::protobuf::Arena* arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
@@ -1199,19 +1184,9 @@ pMoveNotify::pMoveNotify(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   ::uint32_t cached_has_bits = _impl_._has_bits_[0];
-  _impl_.cur_ = (cached_has_bits & 0x00000001u) ? ::google::protobuf::Message::CopyConstruct<::pVec3>(
-                              arena, *from._impl_.cur_)
+  _impl_.info_ = (cached_has_bits & 0x00000001u) ? ::google::protobuf::Message::CopyConstruct<::pObjInfo>(
+                              arena, *from._impl_.info_)
                         : nullptr;
-  _impl_.dest_ = (cached_has_bits & 0x00000002u) ? ::google::protobuf::Message::CopyConstruct<::pVec3>(
-                              arena, *from._impl_.dest_)
-                        : nullptr;
-  ::memcpy(reinterpret_cast<char *>(&_impl_) +
-               offsetof(Impl_, id_),
-           reinterpret_cast<const char *>(&from._impl_) +
-               offsetof(Impl_, id_),
-           offsetof(Impl_, triidx_) -
-               offsetof(Impl_, id_) +
-               sizeof(Impl_::triidx_));
 
   // @@protoc_insertion_point(copy_constructor:pMoveNotify)
 }
@@ -1222,12 +1197,7 @@ inline PROTOBUF_NDEBUG_INLINE pMoveNotify::Impl_::Impl_(
 
 inline void pMoveNotify::SharedCtor(::_pb::Arena* arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
-  ::memset(reinterpret_cast<char *>(&_impl_) +
-               offsetof(Impl_, cur_),
-           0,
-           offsetof(Impl_, triidx_) -
-               offsetof(Impl_, cur_) +
-               sizeof(Impl_::triidx_));
+  _impl_.info_ = {};
 }
 pMoveNotify::~pMoveNotify() {
   // @@protoc_insertion_point(destructor:pMoveNotify)
@@ -1237,8 +1207,7 @@ inline void pMoveNotify::SharedDtor(MessageLite& self) {
   pMoveNotify& this_ = static_cast<pMoveNotify&>(self);
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(this_.GetArena() == nullptr);
-  delete this_._impl_.cur_;
-  delete this_._impl_.dest_;
+  delete this_._impl_.info_;
   this_._impl_.~Impl_();
 }
 
@@ -1278,16 +1247,16 @@ const ::google::protobuf::internal::ClassData* pMoveNotify::GetClassData() const
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 4, 2, 0, 2> pMoveNotify::_table_ = {
+const ::_pbi::TcParseTable<0, 1, 1, 0, 2> pMoveNotify::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_._has_bits_),
     0, // no _extensions_
-    4, 24,  // max_field_number, fast_idx_mask
+    1, 0,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967280,  // skipmap
+    4294967294,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    4,  // num_field_entries
-    2,  // num_aux_entries
+    1,  // num_field_entries
+    1,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     _class_data_.base(),
     nullptr,  // post_loop_handler
@@ -1296,36 +1265,17 @@ const ::_pbi::TcParseTable<2, 4, 2, 0, 2> pMoveNotify::_table_ = {
     ::_pbi::TcParser::GetTable<::pMoveNotify>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // .pVec3 dest = 4;
+    // .pObjInfo info = 1;
     {::_pbi::TcParser::FastMtS1,
-     {34, 1, 1, PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_.dest_)}},
-    // int32 id = 1;
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(pMoveNotify, _impl_.id_), 63>(),
-     {8, 63, 0, PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_.id_)}},
-    // int32 triIdx = 2;
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(pMoveNotify, _impl_.triidx_), 63>(),
-     {16, 63, 0, PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_.triidx_)}},
-    // .pVec3 cur = 3;
-    {::_pbi::TcParser::FastMtS1,
-     {26, 0, 0, PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_.cur_)}},
+     {10, 0, 0, PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_.info_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 id = 1;
-    {PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_.id_), -1, 0,
-    (0 | ::_fl::kFcSingular | ::_fl::kInt32)},
-    // int32 triIdx = 2;
-    {PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_.triidx_), -1, 0,
-    (0 | ::_fl::kFcSingular | ::_fl::kInt32)},
-    // .pVec3 cur = 3;
-    {PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_.cur_), _Internal::kHasBitsOffset + 0, 0,
-    (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .pVec3 dest = 4;
-    {PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_.dest_), _Internal::kHasBitsOffset + 1, 1,
+    // .pObjInfo info = 1;
+    {PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_.info_), _Internal::kHasBitsOffset + 0, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
   }}, {{
-    {::_pbi::TcParser::GetTable<::pVec3>()},
-    {::_pbi::TcParser::GetTable<::pVec3>()},
+    {::_pbi::TcParser::GetTable<::pObjInfo>()},
   }}, {{
   }},
 };
@@ -1338,19 +1288,10 @@ PROTOBUF_NOINLINE void pMoveNotify::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (cached_has_bits & 0x00000003u) {
-    if (cached_has_bits & 0x00000001u) {
-      ABSL_DCHECK(_impl_.cur_ != nullptr);
-      _impl_.cur_->Clear();
-    }
-    if (cached_has_bits & 0x00000002u) {
-      ABSL_DCHECK(_impl_.dest_ != nullptr);
-      _impl_.dest_->Clear();
-    }
+  if (cached_has_bits & 0x00000001u) {
+    ABSL_DCHECK(_impl_.info_ != nullptr);
+    _impl_.info_->Clear();
   }
-  ::memset(&_impl_.id_, 0, static_cast<::size_t>(
-      reinterpret_cast<char*>(&_impl_.triidx_) -
-      reinterpret_cast<char*>(&_impl_.id_)) + sizeof(_impl_.triidx_));
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -1370,32 +1311,11 @@ PROTOBUF_NOINLINE void pMoveNotify::Clear() {
           ::uint32_t cached_has_bits = 0;
           (void)cached_has_bits;
 
-          // int32 id = 1;
-          if (this_._internal_id() != 0) {
-            target = ::google::protobuf::internal::WireFormatLite::
-                WriteInt32ToArrayWithField<1>(
-                    stream, this_._internal_id(), target);
-          }
-
-          // int32 triIdx = 2;
-          if (this_._internal_triidx() != 0) {
-            target = ::google::protobuf::internal::WireFormatLite::
-                WriteInt32ToArrayWithField<2>(
-                    stream, this_._internal_triidx(), target);
-          }
-
           cached_has_bits = this_._impl_._has_bits_[0];
-          // .pVec3 cur = 3;
+          // .pObjInfo info = 1;
           if (cached_has_bits & 0x00000001u) {
             target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
-                3, *this_._impl_.cur_, this_._impl_.cur_->GetCachedSize(), target,
-                stream);
-          }
-
-          // .pVec3 dest = 4;
-          if (cached_has_bits & 0x00000002u) {
-            target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
-                4, *this_._impl_.dest_, this_._impl_.dest_->GetCachedSize(), target,
+                1, *this_._impl_.info_, this_._impl_.info_->GetCachedSize(), target,
                 stream);
           }
 
@@ -1422,30 +1342,12 @@ PROTOBUF_NOINLINE void pMoveNotify::Clear() {
           // Prevent compiler warnings about cached_has_bits being unused
           (void)cached_has_bits;
 
-          ::_pbi::Prefetch5LinesFrom7Lines(&this_);
-          cached_has_bits = this_._impl_._has_bits_[0];
-          if (cached_has_bits & 0x00000003u) {
-            // .pVec3 cur = 3;
+           {
+            // .pObjInfo info = 1;
+            cached_has_bits = this_._impl_._has_bits_[0];
             if (cached_has_bits & 0x00000001u) {
               total_size += 1 +
-                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.cur_);
-            }
-            // .pVec3 dest = 4;
-            if (cached_has_bits & 0x00000002u) {
-              total_size += 1 +
-                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.dest_);
-            }
-          }
-           {
-            // int32 id = 1;
-            if (this_._internal_id() != 0) {
-              total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-                  this_._internal_id());
-            }
-            // int32 triIdx = 2;
-            if (this_._internal_triidx() != 0) {
-              total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-                  this_._internal_triidx());
+                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.info_);
             }
           }
           return this_.MaybeComputeUnknownFieldsSize(total_size,
@@ -1462,31 +1364,14 @@ void pMoveNotify::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::goo
   (void) cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if (cached_has_bits & 0x00000003u) {
-    if (cached_has_bits & 0x00000001u) {
-      ABSL_DCHECK(from._impl_.cur_ != nullptr);
-      if (_this->_impl_.cur_ == nullptr) {
-        _this->_impl_.cur_ =
-            ::google::protobuf::Message::CopyConstruct<::pVec3>(arena, *from._impl_.cur_);
-      } else {
-        _this->_impl_.cur_->MergeFrom(*from._impl_.cur_);
-      }
+  if (cached_has_bits & 0x00000001u) {
+    ABSL_DCHECK(from._impl_.info_ != nullptr);
+    if (_this->_impl_.info_ == nullptr) {
+      _this->_impl_.info_ =
+          ::google::protobuf::Message::CopyConstruct<::pObjInfo>(arena, *from._impl_.info_);
+    } else {
+      _this->_impl_.info_->MergeFrom(*from._impl_.info_);
     }
-    if (cached_has_bits & 0x00000002u) {
-      ABSL_DCHECK(from._impl_.dest_ != nullptr);
-      if (_this->_impl_.dest_ == nullptr) {
-        _this->_impl_.dest_ =
-            ::google::protobuf::Message::CopyConstruct<::pVec3>(arena, *from._impl_.dest_);
-      } else {
-        _this->_impl_.dest_->MergeFrom(*from._impl_.dest_);
-      }
-    }
-  }
-  if (from._internal_id() != 0) {
-    _this->_impl_.id_ = from._impl_.id_;
-  }
-  if (from._internal_triidx() != 0) {
-    _this->_impl_.triidx_ = from._impl_.triidx_;
   }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
   _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
@@ -1504,12 +1389,7 @@ void pMoveNotify::InternalSwap(pMoveNotify* PROTOBUF_RESTRICT other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_.triidx_)
-      + sizeof(pMoveNotify::_impl_.triidx_)
-      - PROTOBUF_FIELD_OFFSET(pMoveNotify, _impl_.cur_)>(
-          reinterpret_cast<char*>(&_impl_.cur_),
-          reinterpret_cast<char*>(&other->_impl_.cur_));
+  swap(_impl_.info_, other->_impl_.info_);
 }
 
 ::google::protobuf::Metadata pMoveNotify::GetMetadata() const {

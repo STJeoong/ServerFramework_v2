@@ -1,4 +1,5 @@
 #pragma once
+#include <stdexcept>
 
 /// <summary>
 /// FastMinHeap vs std::priority_queue

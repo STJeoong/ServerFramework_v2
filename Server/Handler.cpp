@@ -1,26 +1,21 @@
 #include "Handler.h"
 #include "Hero.h"
+#include <LayerFilter.h>
 
 
 #pragma region public
 Handler::Handler(const WorldConfig& config) : _config(config), _map("data/Main.txt")
 {
 	TJF::addTimerEvt(static_cast<int>(TimerEvent::UPDATE_WORLD));
+	LayerFilter::enable(static_cast<int>(Layer::AOI), static_cast<int>(Layer::PLAYER_OBJ));
+	LayerFilter::enable(static_cast<int>(Layer::AOI), static_cast<int>(Layer::MONSTER_OBJ));
+	LayerFilter::enable(static_cast<int>(Layer::MONSTER_AGGRESSIVE), static_cast<int>(Layer::PLAYER_OBJ));
 }
 void Handler::handleConnect(int serial)
 {
 	std::cout << std::format("{} connected\n", serial);
 	int id = (1 << 31) | serial;
 	std::shared_ptr<Hero> newHero = std::make_shared<Hero>(id, serial);
-	pObjEnterNotify notify1 = {};
-	pObjEnterNotify notify2 = {};
-	newHero->writeInfo(*notify1.mutable_info());
-	for (auto& hero : _heros)
-	{
-		TJF::sendPacket(hero->serial(), static_cast<int>(pPacketID::OBJ_ENTER_NOTIFY), notify1);
-		hero->writeInfo(*notify2.mutable_info());
-		TJF::sendPacket(serial, static_cast<int>(pPacketID::OBJ_ENTER_NOTIFY), notify2);
-	}
 	_heros.push_back(newHero);
 	_map.add(newHero);
 }
@@ -30,11 +25,6 @@ void Handler::handleDisconnect(int serial)
 	auto it = std::find_if(_heros.begin(), _heros.end(), [serial](const auto& hero) { return hero->serial() == serial; });
 	if (it == _heros.end())
 		throw std::runtime_error("you try to remove non-existent hero");
-	pObjExitNotify notify = {};
-	notify.set_id((*it)->id());
-	for (auto& hero : _heros)
-		if (hero != (*it))
-			TJF::sendPacket(hero->serial(), static_cast<int>(pPacketID::OBJ_EXIT_NOTIFY), notify);
 	_map.remove(*it);
 	_heros.erase(it);
 }
@@ -50,21 +40,7 @@ void Handler::handlePacket(int serial, char* data)
 	
 	switch ((pPacketID)header->id)
 	{
-	case pPacketID::MOVE_REQ:
-	{
-	pMoveReq req = {};
-	req.ParseFromArray(dataBegin, size);
-	(*it)->hMoveReq(req);
-	pMoveNotify notify = {};
-	notify.set_id((*it)->id());
-	notify.set_triidx(req.triidx());
-	*notify.mutable_cur() = req.cur();
-	*notify.mutable_dest() = req.dest();
-	for (auto& hero : _heros)
-		if (hero != (*it))
-			TJF::sendPacket(hero->serial(), static_cast<int>(pPacketID::MOVE_NOTIFY), notify);
-	break;
-	}
+	case pPacketID::MOVE_REQ: { pMoveReq req = {}; req.ParseFromArray(dataBegin, size); (*it)->hMoveReq(req); break; }
 	default: std::cout << "invalid packet id\n"; break;
 	}
 }

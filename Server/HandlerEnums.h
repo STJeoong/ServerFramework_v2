@@ -5,3 +5,10 @@ enum class TimerEvent
 {
 	UPDATE_WORLD,
 };
+enum class Layer
+{
+	PLAYER_OBJ,
+	MONSTER_OBJ,
+	AOI,
+	MONSTER_AGGRESSIVE
+};

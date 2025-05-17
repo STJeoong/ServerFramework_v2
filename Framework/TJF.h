@@ -6,6 +6,7 @@
 #include "TJFNetwork.h"
 #include "TJFMath.h"
 #include "TJFEvent.h"
+#include "TJFCollision.h"
 #include "NavMesh.h"
 #include "Map.h"
 

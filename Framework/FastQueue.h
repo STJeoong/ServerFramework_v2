@@ -1,5 +1,5 @@
 #pragma once
-
+#include <stdexcept>
 /// <summary>
 /// FastQueue vs std::queue
 /// 1000만개 넣었다가 1000만개 pop => 278ms vs 3622ms

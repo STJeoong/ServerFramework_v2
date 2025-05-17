@@ -1,5 +1,6 @@
 #pragma once
 
+class AABBCollider;
 class Object;
 class Component
 {
@@ -13,6 +14,9 @@ protected:
 	virtual void update(float dt) {}
 	virtual void onEnable() {}
 	virtual void onDisable() {}
+	virtual void onTriggerEnter(AABBCollider* my, AABBCollider* other) {}
+	virtual void onTriggerStay(AABBCollider* my, AABBCollider* other) {}
+	virtual void onTriggerExit(AABBCollider* my, AABBCollider* other) {}
 
 
 	Object& _obj;

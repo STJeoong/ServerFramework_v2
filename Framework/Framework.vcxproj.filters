@@ -86,11 +86,11 @@
     <ClCompile Include="AABB.cpp">
       <Filter>소스 파일\Collision</Filter>
     </ClCompile>
-    <ClCompile Include="BVHNode.cpp">
+    <ClCompile Include="AABBCollider.cpp">
       <Filter>소스 파일\Collision</Filter>
     </ClCompile>
-    <ClCompile Include="NavMeshAgent.cpp">
-      <Filter>소스 파일\Navigation</Filter>
+    <ClCompile Include="LayerFilter.cpp">
+      <Filter>소스 파일\Collision</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -193,8 +193,20 @@
     <ClInclude Include="BVHNode.h">
       <Filter>소스 파일\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="NavMeshAgent.h">
-      <Filter>소스 파일\Navigation</Filter>
+    <ClInclude Include="ObjectPool.h">
+      <Filter>소스 파일\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="TJFCollisionStructs.h">
+      <Filter>소스 파일\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="AABBCollider.h">
+      <Filter>소스 파일\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="TJFCollision.h">
+      <Filter>소스 파일\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="LayerFilter.h">
+      <Filter>소스 파일\Collision</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

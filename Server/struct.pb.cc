@@ -82,8 +82,10 @@ inline constexpr pObjInfo::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
         pos_{nullptr},
+        dest_{nullptr},
         forward_{nullptr},
-        id_{0} {}
+        id_{0},
+        triidx_{0} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR pObjInfo::pObjInfo(::_pbi::ConstantInitialized)
@@ -141,18 +143,22 @@ const ::uint32_t
         ~0u,  // no _split_
         ~0u,  // no sizeof(Split)
         PROTOBUF_FIELD_OFFSET(::pObjInfo, _impl_.id_),
+        PROTOBUF_FIELD_OFFSET(::pObjInfo, _impl_.triidx_),
         PROTOBUF_FIELD_OFFSET(::pObjInfo, _impl_.pos_),
+        PROTOBUF_FIELD_OFFSET(::pObjInfo, _impl_.dest_),
         PROTOBUF_FIELD_OFFSET(::pObjInfo, _impl_.forward_),
+        ~0u,
         ~0u,
         0,
         1,
+        2,
 };
 
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
         {0, -1, -1, sizeof(::pVec3)},
         {11, -1, -1, sizeof(::pTimestamp)},
-        {21, 32, -1, sizeof(::pObjInfo)},
+        {21, 34, -1, sizeof(::pObjInfo)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::_pVec3_default_instance_._instance,
@@ -163,15 +169,16 @@ const char descriptor_table_protodef_struct_2eproto[] ABSL_ATTRIBUTE_SECTION_VAR
     protodesc_cold) = {
     "\n\014struct.proto\"(\n\005pVec3\022\t\n\001x\030\001 \001(\002\022\t\n\001y\030"
     "\002 \001(\002\022\t\n\001z\030\003 \001(\002\",\n\npTimestamp\022\017\n\007second"
-    "s\030\001 \001(\003\022\r\n\005nanos\030\002 \001(\005\"D\n\010pObjInfo\022\n\n\002id"
-    "\030\001 \001(\005\022\023\n\003pos\030\002 \001(\0132\006.pVec3\022\027\n\007forward\030\003"
-    " \001(\0132\006.pVec3b\006proto3"
+    "s\030\001 \001(\003\022\r\n\005nanos\030\002 \001(\005\"j\n\010pObjInfo\022\n\n\002id"
+    "\030\001 \001(\005\022\016\n\006triIdx\030\002 \001(\005\022\023\n\003pos\030\003 \001(\0132\006.pV"
+    "ec3\022\024\n\004dest\030\004 \001(\0132\006.pVec3\022\027\n\007forward\030\005 \001"
+    "(\0132\006.pVec3b\006proto3"
 };
 static ::absl::once_flag descriptor_table_struct_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_struct_2eproto = {
     false,
     false,
-    180,
+    218,
     descriptor_table_protodef_struct_2eproto,
     "struct.proto",
     &descriptor_table_struct_2eproto_once,
@@ -727,10 +734,19 @@ pObjInfo::pObjInfo(
   _impl_.pos_ = (cached_has_bits & 0x00000001u) ? ::google::protobuf::Message::CopyConstruct<::pVec3>(
                               arena, *from._impl_.pos_)
                         : nullptr;
-  _impl_.forward_ = (cached_has_bits & 0x00000002u) ? ::google::protobuf::Message::CopyConstruct<::pVec3>(
+  _impl_.dest_ = (cached_has_bits & 0x00000002u) ? ::google::protobuf::Message::CopyConstruct<::pVec3>(
+                              arena, *from._impl_.dest_)
+                        : nullptr;
+  _impl_.forward_ = (cached_has_bits & 0x00000004u) ? ::google::protobuf::Message::CopyConstruct<::pVec3>(
                               arena, *from._impl_.forward_)
                         : nullptr;
-  _impl_.id_ = from._impl_.id_;
+  ::memcpy(reinterpret_cast<char *>(&_impl_) +
+               offsetof(Impl_, id_),
+           reinterpret_cast<const char *>(&from._impl_) +
+               offsetof(Impl_, id_),
+           offsetof(Impl_, triidx_) -
+               offsetof(Impl_, id_) +
+               sizeof(Impl_::triidx_));
 
   // @@protoc_insertion_point(copy_constructor:pObjInfo)
 }
@@ -744,9 +760,9 @@ inline void pObjInfo::SharedCtor(::_pb::Arena* arena) {
   ::memset(reinterpret_cast<char *>(&_impl_) +
                offsetof(Impl_, pos_),
            0,
-           offsetof(Impl_, id_) -
+           offsetof(Impl_, triidx_) -
                offsetof(Impl_, pos_) +
-               sizeof(Impl_::id_));
+               sizeof(Impl_::triidx_));
 }
 pObjInfo::~pObjInfo() {
   // @@protoc_insertion_point(destructor:pObjInfo)
@@ -757,6 +773,7 @@ inline void pObjInfo::SharedDtor(MessageLite& self) {
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(this_.GetArena() == nullptr);
   delete this_._impl_.pos_;
+  delete this_._impl_.dest_;
   delete this_._impl_.forward_;
   this_._impl_.~Impl_();
 }
@@ -797,16 +814,16 @@ const ::google::protobuf::internal::ClassData* pObjInfo::GetClassData() const {
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 3, 2, 0, 2> pObjInfo::_table_ = {
+const ::_pbi::TcParseTable<3, 5, 3, 0, 2> pObjInfo::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_._has_bits_),
     0, // no _extensions_
-    3, 24,  // max_field_number, fast_idx_mask
+    5, 56,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967288,  // skipmap
+    4294967264,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    3,  // num_field_entries
-    2,  // num_aux_entries
+    5,  // num_field_entries
+    3,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     _class_data_.base(),
     nullptr,  // post_loop_handler
@@ -819,25 +836,40 @@ const ::_pbi::TcParseTable<2, 3, 2, 0, 2> pObjInfo::_table_ = {
     // int32 id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(pObjInfo, _impl_.id_), 63>(),
      {8, 63, 0, PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.id_)}},
-    // .pVec3 pos = 2;
+    // int32 triIdx = 2;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(pObjInfo, _impl_.triidx_), 63>(),
+     {16, 63, 0, PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.triidx_)}},
+    // .pVec3 pos = 3;
     {::_pbi::TcParser::FastMtS1,
-     {18, 0, 0, PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.pos_)}},
-    // .pVec3 forward = 3;
+     {26, 0, 0, PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.pos_)}},
+    // .pVec3 dest = 4;
     {::_pbi::TcParser::FastMtS1,
-     {26, 1, 1, PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.forward_)}},
+     {34, 1, 1, PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.dest_)}},
+    // .pVec3 forward = 5;
+    {::_pbi::TcParser::FastMtS1,
+     {42, 2, 2, PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.forward_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
   }}, {{
     65535, 65535
   }}, {{
     // int32 id = 1;
     {PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.id_), -1, 0,
     (0 | ::_fl::kFcSingular | ::_fl::kInt32)},
-    // .pVec3 pos = 2;
+    // int32 triIdx = 2;
+    {PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.triidx_), -1, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kInt32)},
+    // .pVec3 pos = 3;
     {PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.pos_), _Internal::kHasBitsOffset + 0, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .pVec3 forward = 3;
-    {PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.forward_), _Internal::kHasBitsOffset + 1, 1,
+    // .pVec3 dest = 4;
+    {PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.dest_), _Internal::kHasBitsOffset + 1, 1,
+    (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .pVec3 forward = 5;
+    {PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.forward_), _Internal::kHasBitsOffset + 2, 2,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
   }}, {{
+    {::_pbi::TcParser::GetTable<::pVec3>()},
     {::_pbi::TcParser::GetTable<::pVec3>()},
     {::_pbi::TcParser::GetTable<::pVec3>()},
   }}, {{
@@ -852,17 +884,23 @@ PROTOBUF_NOINLINE void pObjInfo::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (cached_has_bits & 0x00000003u) {
+  if (cached_has_bits & 0x00000007u) {
     if (cached_has_bits & 0x00000001u) {
       ABSL_DCHECK(_impl_.pos_ != nullptr);
       _impl_.pos_->Clear();
     }
     if (cached_has_bits & 0x00000002u) {
+      ABSL_DCHECK(_impl_.dest_ != nullptr);
+      _impl_.dest_->Clear();
+    }
+    if (cached_has_bits & 0x00000004u) {
       ABSL_DCHECK(_impl_.forward_ != nullptr);
       _impl_.forward_->Clear();
     }
   }
-  _impl_.id_ = 0;
+  ::memset(&_impl_.id_, 0, static_cast<::size_t>(
+      reinterpret_cast<char*>(&_impl_.triidx_) -
+      reinterpret_cast<char*>(&_impl_.id_)) + sizeof(_impl_.triidx_));
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -889,18 +927,32 @@ PROTOBUF_NOINLINE void pObjInfo::Clear() {
                     stream, this_._internal_id(), target);
           }
 
+          // int32 triIdx = 2;
+          if (this_._internal_triidx() != 0) {
+            target = ::google::protobuf::internal::WireFormatLite::
+                WriteInt32ToArrayWithField<2>(
+                    stream, this_._internal_triidx(), target);
+          }
+
           cached_has_bits = this_._impl_._has_bits_[0];
-          // .pVec3 pos = 2;
+          // .pVec3 pos = 3;
           if (cached_has_bits & 0x00000001u) {
             target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
-                2, *this_._impl_.pos_, this_._impl_.pos_->GetCachedSize(), target,
+                3, *this_._impl_.pos_, this_._impl_.pos_->GetCachedSize(), target,
                 stream);
           }
 
-          // .pVec3 forward = 3;
+          // .pVec3 dest = 4;
           if (cached_has_bits & 0x00000002u) {
             target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
-                3, *this_._impl_.forward_, this_._impl_.forward_->GetCachedSize(), target,
+                4, *this_._impl_.dest_, this_._impl_.dest_->GetCachedSize(), target,
+                stream);
+          }
+
+          // .pVec3 forward = 5;
+          if (cached_has_bits & 0x00000004u) {
+            target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+                5, *this_._impl_.forward_, this_._impl_.forward_->GetCachedSize(), target,
                 stream);
           }
 
@@ -929,14 +981,19 @@ PROTOBUF_NOINLINE void pObjInfo::Clear() {
 
           ::_pbi::Prefetch5LinesFrom7Lines(&this_);
           cached_has_bits = this_._impl_._has_bits_[0];
-          if (cached_has_bits & 0x00000003u) {
-            // .pVec3 pos = 2;
+          if (cached_has_bits & 0x00000007u) {
+            // .pVec3 pos = 3;
             if (cached_has_bits & 0x00000001u) {
               total_size += 1 +
                             ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.pos_);
             }
-            // .pVec3 forward = 3;
+            // .pVec3 dest = 4;
             if (cached_has_bits & 0x00000002u) {
+              total_size += 1 +
+                            ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.dest_);
+            }
+            // .pVec3 forward = 5;
+            if (cached_has_bits & 0x00000004u) {
               total_size += 1 +
                             ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.forward_);
             }
@@ -946,6 +1003,11 @@ PROTOBUF_NOINLINE void pObjInfo::Clear() {
             if (this_._internal_id() != 0) {
               total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
                   this_._internal_id());
+            }
+            // int32 triIdx = 2;
+            if (this_._internal_triidx() != 0) {
+              total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+                  this_._internal_triidx());
             }
           }
           return this_.MaybeComputeUnknownFieldsSize(total_size,
@@ -962,7 +1024,7 @@ void pObjInfo::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google
   (void) cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if (cached_has_bits & 0x00000003u) {
+  if (cached_has_bits & 0x00000007u) {
     if (cached_has_bits & 0x00000001u) {
       ABSL_DCHECK(from._impl_.pos_ != nullptr);
       if (_this->_impl_.pos_ == nullptr) {
@@ -973,6 +1035,15 @@ void pObjInfo::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google
       }
     }
     if (cached_has_bits & 0x00000002u) {
+      ABSL_DCHECK(from._impl_.dest_ != nullptr);
+      if (_this->_impl_.dest_ == nullptr) {
+        _this->_impl_.dest_ =
+            ::google::protobuf::Message::CopyConstruct<::pVec3>(arena, *from._impl_.dest_);
+      } else {
+        _this->_impl_.dest_->MergeFrom(*from._impl_.dest_);
+      }
+    }
+    if (cached_has_bits & 0x00000004u) {
       ABSL_DCHECK(from._impl_.forward_ != nullptr);
       if (_this->_impl_.forward_ == nullptr) {
         _this->_impl_.forward_ =
@@ -984,6 +1055,9 @@ void pObjInfo::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google
   }
   if (from._internal_id() != 0) {
     _this->_impl_.id_ = from._impl_.id_;
+  }
+  if (from._internal_triidx() != 0) {
+    _this->_impl_.triidx_ = from._impl_.triidx_;
   }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
   _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
@@ -1002,8 +1076,8 @@ void pObjInfo::InternalSwap(pObjInfo* PROTOBUF_RESTRICT other) {
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.id_)
-      + sizeof(pObjInfo::_impl_.id_)
+      PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.triidx_)
+      + sizeof(pObjInfo::_impl_.triidx_)
       - PROTOBUF_FIELD_OFFSET(pObjInfo, _impl_.pos_)>(
           reinterpret_cast<char*>(&_impl_.pos_),
           reinterpret_cast<char*>(&other->_impl_.pos_));

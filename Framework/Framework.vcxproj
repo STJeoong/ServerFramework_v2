@@ -20,14 +20,14 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AABB.cpp" />
+    <ClCompile Include="AABBCollider.cpp" />
     <ClCompile Include="BVH.cpp" />
-    <ClCompile Include="BVHNode.cpp" />
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="EventContainer.cpp" />
+    <ClCompile Include="LayerFilter.cpp" />
     <ClCompile Include="LineSegment.cpp" />
     <ClCompile Include="Map.cpp" />
     <ClCompile Include="NavMesh.cpp" />
-    <ClCompile Include="NavMeshAgent.cpp" />
     <ClCompile Include="Object.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
@@ -43,6 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AABB.h" />
+    <ClInclude Include="AABBCollider.h" />
     <ClInclude Include="BVH.h" />
     <ClInclude Include="BVHNode.h" />
     <ClInclude Include="Component.h" />
@@ -54,9 +55,12 @@
     <ClInclude Include="FastVector.h" />
     <ClInclude Include="IEventHandler.h" />
     <ClInclude Include="INetwork.h" />
+    <ClInclude Include="LayerFilter.h" />
     <ClInclude Include="LineSegment.h" />
     <ClInclude Include="Map.h" />
-    <ClInclude Include="NavMeshAgent.h" />
+    <ClInclude Include="ObjectPool.h" />
+    <ClInclude Include="TJFCollision.h" />
+    <ClInclude Include="TJFCollisionStructs.h" />
     <ClInclude Include="TJFEvent.h" />
     <ClInclude Include="TJFEventEnums.h" />
     <ClInclude Include="TJFEventStructs.h" />
