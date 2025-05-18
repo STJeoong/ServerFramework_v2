@@ -24,9 +24,11 @@ void Map::remove(const std::shared_ptr<Object>& obj)
 	auto it = std::find(_objs.begin(), _objs.end(), obj);
 	if (it == _objs.end())
 		throw std::runtime_error("you try to remove non-existent object from map");
+
 	for (AABBCollider* collider : obj->_colliders)
 		this->remove(collider);
-	_objs.erase(it);
+	_deletedObjs.push_back((*it));
+	it->reset();
 	obj->_map = nullptr;
 }
 void Map::remove(AABBCollider* collider)
@@ -75,9 +77,8 @@ void Map::move(AABBCollider* collider)
 }
 void Map::update(float dt)
 {
-	// TODO : update에서 obj삭제하면 foreach구문이 이상하게 동작할 수 있기때문에 예약받아서 삭제하든가 해야됨
 	for (auto& obj : _objs)
-		if (obj->active())
+		if (obj != nullptr && obj->active())
 			obj->update(dt);
 
 	_newPairs.clear();
@@ -85,6 +86,9 @@ void Map::update(float dt)
 	_queryNodes.clear();
 	this->pruneOldPairs();
 	this->importNewPairs();
+
+	_deletedObjs.clear();
+	_objs.erase(std::remove(_objs.begin(), _objs.end(), nullptr), _objs.end());
 	_oldPairs.erase(std::remove(_oldPairs.begin(), _oldPairs.end(), std::pair<BVHNode*, BVHNode*>(nullptr,nullptr)), _oldPairs.end());
 }
 #pragma endregion

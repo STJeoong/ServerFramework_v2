@@ -27,7 +27,7 @@ void BVH::move(BVHNode* node)
     this->insertLeaf(node);
     node->_moved = true;
 }
-void BVH::makePairs(const std::vector<BVHNode*>& queryNodes, std::vector<std::pair<BVHNode*, BVHNode*>>& pairs)
+void BVH::makePairs(const std::vector<BVHNode*>& queryNodes, FastVector<std::pair<BVHNode*, BVHNode*>>& pairs)
 {
     for (BVHNode* queryNode : queryNodes)
     {

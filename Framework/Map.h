@@ -25,9 +25,10 @@ private:
 	void importNewPairs();
 
 	std::vector<std::shared_ptr<Object>> _objs;
+	std::vector<std::shared_ptr<Object>> _deletedObjs;
 	std::vector<BVHNode*> _queryNodes;
 	std::vector<std::pair<BVHNode*, BVHNode*>> _oldPairs;
-	std::vector<std::pair<BVHNode*, BVHNode*>> _newPairs;
+	FastVector<std::pair<BVHNode*, BVHNode*>> _newPairs;
 	NavMesh _nav;
 	BVH _bvh;
 };

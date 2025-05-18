@@ -13,7 +13,7 @@ public:
     BVHNode* insert(AABBCollider* collider);
     void remove(BVHNode* node);
     void move(BVHNode* node);
-    void makePairs(const std::vector<BVHNode*>& queryNodes, std::vector<std::pair<BVHNode*, BVHNode*>>& pairs);
+    void makePairs(const std::vector<BVHNode*>& queryNodes, FastVector<std::pair<BVHNode*, BVHNode*>>& pairs);
 private:
     void insertLeaf(BVHNode* leaf);
     void removeLeaf(BVHNode* leaf);
