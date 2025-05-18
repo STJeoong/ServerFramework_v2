@@ -38,25 +38,33 @@ void Map::remove(AABBCollider* collider)
 	collider->_node = nullptr;
 
 	// invoke exit event
-	for (auto it = _oldPairs.begin(); it != _oldPairs.end();)
+	for (auto it = _oldPairs.begin(); it != _oldPairs.end(); ++it)
 	{
-		it = std::find_if(_oldPairs.begin(), _oldPairs.end(),
-			[collider](auto& p) { return p.first->collider() == collider || p.second->collider() == collider; });
+		it = std::find_if(it, _oldPairs.end(),
+			[collider](auto& p)
+			{ return (p.first != nullptr && p.second != nullptr) && (p.first->collider() == collider || p.second->collider() == collider); });
 		if (it == _oldPairs.end())
 			break;
 		AABBCollider* colliderA = (*it).first->collider();
 		AABBCollider* colliderB = (*it).second->collider();
 		Object& objA = colliderA->attachedObj();
 		Object& objB = colliderB->attachedObj();
+		(*it).first = (*it).second = nullptr;
 		objA.onTriggerExit(colliderA, colliderB);
 		objB.onTriggerExit(colliderB, colliderA);
-		it = _oldPairs.erase(it);
 	}
 	// delete related pairs from newPairs
 	if (_newPairs.empty())
 		return;
-	_newPairs.erase(std::remove_if(_newPairs.begin(), _newPairs.end(),
-		[collider](auto& p) { return p.first->collider() == collider || p.second->collider() == collider; }), _newPairs.end());
+	for (auto it = _newPairs.begin(); it != _newPairs.end(); ++it)
+	{
+		it = std::find_if(it, _newPairs.end(),
+			[collider](auto& p)
+			{ return (p.first != nullptr && p.second != nullptr) && (p.first->collider() == collider || p.second->collider() == collider); });
+		if (it == _newPairs.end())
+			break;
+		(*it).first = (*it).second = nullptr;
+	}
 }
 void Map::move(AABBCollider* collider)
 {
@@ -67,7 +75,7 @@ void Map::move(AABBCollider* collider)
 }
 void Map::update(float dt)
 {
-	// TODO : update에서 obj 삭제하면 안됨. (예약받아서 삭제하든가 해야됨)
+	// TODO : update에서 obj삭제하면 foreach구문이 이상하게 동작할 수 있기때문에 예약받아서 삭제하든가 해야됨
 	for (auto& obj : _objs)
 		if (obj->active())
 			obj->update(dt);
@@ -77,6 +85,7 @@ void Map::update(float dt)
 	_queryNodes.clear();
 	this->pruneOldPairs();
 	this->importNewPairs();
+	_oldPairs.erase(std::remove(_oldPairs.begin(), _oldPairs.end(), std::pair<BVHNode*, BVHNode*>(nullptr,nullptr)), _oldPairs.end());
 }
 #pragma endregion
 
@@ -87,24 +96,25 @@ void Map::update(float dt)
 #pragma region private
 void Map::pruneOldPairs()
 {
-	for (auto it = _oldPairs.begin(); it != _oldPairs.end();)
+	for (auto& p : _oldPairs)
 	{
-		AABBCollider* colliderA = (*it).first->collider();
-		AABBCollider* colliderB = (*it).second->collider();
+		if (p.first == nullptr || p.second == nullptr)
+			continue;
+		AABBCollider* colliderA = p.first->collider();
+		AABBCollider* colliderB = p.second->collider();
 		Object& objA = colliderA->attachedObj();
 		Object& objB = colliderB->attachedObj();
-		if (!LayerFilter::detectable(colliderA->layer(), colliderB->layer()) ||	!colliderA->aabb().overlaps(colliderB->aabb()))
-		{
-			objA.onTriggerExit(colliderA, colliderB);
-			objB.onTriggerExit(colliderB, colliderA);
-			it = _oldPairs.erase(it);
-		}
-		else
-			++it;
+		if (LayerFilter::detectable(colliderA->layer(), colliderB->layer()) && colliderA->aabb().overlaps(colliderB->aabb()))
+			continue;
+		p.first = p.second = nullptr;
+		objA.onTriggerExit(colliderA, colliderB);
+		objB.onTriggerExit(colliderB, colliderA);
 	}
 
 	for (auto& p : _oldPairs)
 	{
+		if (p.first == nullptr || p.second == nullptr)
+			continue;
 		AABBCollider* colliderA = p.first->collider();
 		AABBCollider* colliderB = p.second->collider();
 		Object& objA = colliderA->attachedObj();
@@ -117,6 +127,8 @@ void Map::importNewPairs()
 {
 	for (auto& p : _newPairs)
 	{
+		if (p.first == nullptr || p.second == nullptr)
+			continue;
 		AABBCollider* colliderA = p.first->collider();
 		AABBCollider* colliderB = p.second->collider();
 		Object& objA = colliderA->attachedObj();
@@ -125,9 +137,9 @@ void Map::importNewPairs()
 		auto it = std::find(overlappedA.begin(), overlappedA.end(), colliderB);
 		if (it != overlappedA.end())
 			continue;
+		_oldPairs.push_back(p);
 		objA.onTriggerEnter(colliderA, colliderB);
 		objB.onTriggerEnter(colliderB, colliderA);
-		_oldPairs.push_back(p);
 	}
 }
 #pragma endregion
