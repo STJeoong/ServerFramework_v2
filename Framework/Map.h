@@ -25,12 +25,14 @@ private:
 	void importNewPairs();
 
 	std::vector<std::shared_ptr<Object>> _objs;
-	std::vector<std::shared_ptr<Object>> _deletedObjs;
 	std::vector<BVHNode*> _queryNodes;
 	std::vector<std::pair<BVHNode*, BVHNode*>> _oldPairs;
 	FastVector<std::pair<BVHNode*, BVHNode*>> _newPairs;
 	NavMesh _nav;
 	BVH _bvh;
+
+	bool _isObjRemoved = false;
+	bool _isOldPairRemoved = false;
 };
 
 // object, collider 삭제하는 거 예약안받고 바로 삭제해도 될거 같은데?

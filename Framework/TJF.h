@@ -21,7 +21,7 @@ public:
 	static void sendPacket(int serial, int packetID);
 	static void disconnect(int serial);
 	static void addTimerEvt(int timerEvt);
-	static void postJob(std::function<void()> job);
+	static void async(std::function<void()> job);
 	static void run(int netThreadCnt, int threadPoolCnt);
 	static void terminate();
 };

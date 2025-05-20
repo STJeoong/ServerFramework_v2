@@ -23,6 +23,7 @@ private:
 	void setTimer(boost::asio::steady_timer& timer, const std::chrono::milliseconds& ms, int timerEvt);
 
 	WorldConfig _config;
+	std::chrono::system_clock::time_point _last;
 	Map _map;
 	std::vector<std::shared_ptr<Hero>> _heros;
 };

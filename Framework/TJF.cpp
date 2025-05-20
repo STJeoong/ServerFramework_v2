@@ -54,7 +54,7 @@ void TJF::sendPacket(int serial, int packetID)
 	header->size = static_cast<uint16_t>(size);
 	s_network->send(serial, data, static_cast<int>(size));
 }
-void TJF::postJob(std::function<void()> job)
+void TJF::async(std::function<void()> job)
 {
 	boost::asio::post(s_poolContext, std::move(job));
 }

@@ -4,7 +4,7 @@
 
 
 #pragma region public
-Handler::Handler(const WorldConfig& config) : _config(config), _map("data/Main.txt")
+Handler::Handler(const WorldConfig& config) : _config(config), _map("data/Main.txt"), _last(std::chrono::system_clock::now())
 {
 	TJF::addTimerEvt(static_cast<int>(TimerEvent::UPDATE_WORLD));
 	LayerFilter::enable(static_cast<int>(Layer::AOI), static_cast<int>(Layer::PLAYER_OBJ));
@@ -49,9 +49,12 @@ void Handler::handleTimer(int timerEvt)
 	static boost::asio::steady_timer updateTimer(TJF::poolContext());
 	static std::chrono::milliseconds dtUpdate = std::chrono::milliseconds(1000 / _config.fps);
 
+	std::chrono::system_clock::time_point cur = std::chrono::system_clock::now();
+	float dt = std::chrono::duration_cast<std::chrono::milliseconds>(cur - _last).count() / 1000.0f;
+	_last = cur;
 	switch ((TimerEvent)timerEvt)
 	{
-	case TimerEvent::UPDATE_WORLD: this->setTimer(updateTimer, dtUpdate, timerEvt); _map.update(1.0f / _config.fps); break;
+	case TimerEvent::UPDATE_WORLD: this->setTimer(updateTimer, dtUpdate, timerEvt); _map.update(dt); break;
 	}
 }
 void Handler::handleTerminate()

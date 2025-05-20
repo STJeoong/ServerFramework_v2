@@ -25,11 +25,11 @@ void Map::remove(const std::shared_ptr<Object>& obj)
 	if (it == _objs.end())
 		throw std::runtime_error("you try to remove non-existent object from map");
 
+	_isObjRemoved = true;
 	for (AABBCollider* collider : obj->_colliders)
 		this->remove(collider);
-	_deletedObjs.push_back((*it));
-	it->reset();
 	obj->_map = nullptr;
+	it->reset();
 }
 void Map::remove(AABBCollider* collider)
 {
@@ -47,6 +47,7 @@ void Map::remove(AABBCollider* collider)
 			{ return (p.first != nullptr && p.second != nullptr) && (p.first->collider() == collider || p.second->collider() == collider); });
 		if (it == _oldPairs.end())
 			break;
+		_isOldPairRemoved = true;
 		AABBCollider* colliderA = (*it).first->collider();
 		AABBCollider* colliderB = (*it).second->collider();
 		Object& objA = colliderA->attachedObj();
@@ -87,9 +88,11 @@ void Map::update(float dt)
 	this->pruneOldPairs();
 	this->importNewPairs();
 
-	_deletedObjs.clear();
-	_objs.erase(std::remove(_objs.begin(), _objs.end(), nullptr), _objs.end());
-	_oldPairs.erase(std::remove(_oldPairs.begin(), _oldPairs.end(), std::pair<BVHNode*, BVHNode*>(nullptr,nullptr)), _oldPairs.end());
+	if (_isObjRemoved)
+		_objs.erase(std::remove(_objs.begin(), _objs.end(), nullptr), _objs.end());
+	if (_isOldPairRemoved)
+		_oldPairs.erase(std::remove(_oldPairs.begin(), _oldPairs.end(), std::pair<BVHNode*, BVHNode*>(nullptr,nullptr)), _oldPairs.end());
+	_isObjRemoved = _isOldPairRemoved = false;
 }
 #pragma endregion
 
@@ -110,6 +113,7 @@ void Map::pruneOldPairs()
 		Object& objB = colliderB->attachedObj();
 		if (LayerFilter::detectable(colliderA->layer(), colliderB->layer()) && colliderA->aabb().overlaps(colliderB->aabb()))
 			continue;
+		_isOldPairRemoved = true;
 		p.first = p.second = nullptr;
 		objA.onTriggerExit(colliderA, colliderB);
 		objB.onTriggerExit(colliderB, colliderA);
