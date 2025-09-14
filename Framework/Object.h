@@ -2,12 +2,14 @@
 #include <vector>
 #include <memory>
 #include "TJFMath.h"
+#include "TJFUtils.h"
 #include "TJFCollisionStructs.h"
+#include "TJFCoroutine.h"
 
 class Map;
 class Component;
 class AABBCollider;
-class Object
+class Object : public ITaskProcessible
 {
 	friend class Map;
 public:
@@ -29,14 +31,18 @@ public:
 	bool active() const { return _active; }
 	void active(bool flag);
 	int id() const { return _id; }
+	void me(const std::shared_ptr<Object>& s) { if (s.get() == this) _me = s; }
 	bool operator==(const Object& other);
 
+	// ITaskProcessible을(를) 통해 상속됨
+	virtual void push(std::coroutine_handle<CoPolicy> h) override;
 protected:
 	virtual void update(float dt);
 	virtual void onTriggerEnter(AABBCollider* my, AABBCollider* other);
 	virtual void onTriggerStay(AABBCollider* my, AABBCollider* other);
 	virtual void onTriggerExit(AABBCollider* my, AABBCollider* other);
 
+	std::weak_ptr<Object> _me;
 	const int _id = 0;
 	int _triIdx = 0;
 	Vec3 _pos = { 0.0f,0.0f,0.0f };
@@ -44,6 +50,7 @@ protected:
 	Vec3 _forward = Vec3::Z;
 	Map* _map = nullptr;
 private:
+	FastQueue<std::coroutine_handle<CoPolicy>> _coroutines;
 	std::vector<Component*> _components;
 	std::vector<AABBCollider*> _colliders;
 	bool _active = true;

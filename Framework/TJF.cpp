@@ -1,4 +1,5 @@
 #include "pch.h"
+#include "TJFCoroutine.h"
 #include "TJF.h"
 
 static boost::asio::io_context s_networkContext;
@@ -62,6 +63,14 @@ void TJF::disconnect(int serial)
 {
 	s_network->disconnect(serial);
 }
+void TJF::addCoroutine(std::coroutine_handle<CoPolicy> h, std::weak_ptr<ITaskProcessible> processor)
+{
+	TJFEvent evt = {};
+	evt.evtType = TJFEventType::COROUTINE;
+	evt.handle = h;
+	evt.processor = processor;
+	s_container.push(evt);
+}
 void TJF::addTimerEvt(int timerEvt)
 {
 	TJFEvent evt = {};
@@ -90,6 +99,7 @@ void TJF::run(int netThreadCnt, int threadPoolCnt)
 		case TJFEventType::RECV_DATA: s_handler->handlePacket(evt.serial, evt.data); delete[] evt.data; break;
 		case TJFEventType::TIMER: s_handler->handleTimer(evt.timerEvt); break;
 		case TJFEventType::TERMINATED: s_handler->handleTerminate(); s_isRunning = false; break;
+		case TJFEventType::COROUTINE: { auto s = evt.processor.lock(); if (s == nullptr) evt.handle.destroy(); else s->push(evt.handle); break; }
 		}
 	}
 	s_networkContext.stop();

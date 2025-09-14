@@ -6,5 +6,6 @@ enum class TJFEventType
 	DISCONNECT,
 	RECV_DATA,
 	TIMER,
+	COROUTINE,
 	TERMINATED
 };

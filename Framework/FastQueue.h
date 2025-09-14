@@ -13,9 +13,9 @@ public:
 	FastQueue(int capacity = 1000);
 	~FastQueue();
 	FastQueue(const FastQueue& other);
-	FastQueue(FastQueue&& other);
+	FastQueue(FastQueue&& other) noexcept;
 	FastQueue& operator=(const FastQueue& other);
-	FastQueue& operator=(FastQueue&& other);
+	FastQueue& operator=(FastQueue&& other) noexcept;
 	void push(T&& val);
 	void push(const T& val);
 	void pop();
@@ -56,7 +56,7 @@ inline FastQueue<T>::FastQueue(const FastQueue<T>& other)
 	}
 }
 template<typename T>
-inline FastQueue<T>::FastQueue(FastQueue<T>&& other) 
+inline FastQueue<T>::FastQueue(FastQueue<T>&& other) noexcept
 	: _arr(other._arr), _capacity(other._capacity), _size(other._size), _pushIdx(other._pushIdx), _popIdx(other._popIdx)
 {
 	other._arr = nullptr;
@@ -81,7 +81,7 @@ inline FastQueue<T>& FastQueue<T>::operator=(const FastQueue<T>& other)
 	return *this;
 }
 template<typename T>
-inline FastQueue<T>& FastQueue<T>::operator=(FastQueue<T>&& other)
+inline FastQueue<T>& FastQueue<T>::operator=(FastQueue<T>&& other) noexcept
 {
 	delete[] _arr;
 	_capacity = other._capacity;

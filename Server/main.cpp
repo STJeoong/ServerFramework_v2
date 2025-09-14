@@ -10,7 +10,7 @@ using json = nlohmann::json;
 static LONG WINAPI createDump(EXCEPTION_POINTERS* exceptPointers)
 {
 	HANDLE hFile = CreateFile(L"C:/Users/taejeong/source/repos/ServerFramework_v2/Server/x64/dumpfile.dmp", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-
+	
 	if (hFile != INVALID_HANDLE_VALUE)
 	{
 		MINIDUMP_EXCEPTION_INFORMATION mdei;

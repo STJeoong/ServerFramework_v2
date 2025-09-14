@@ -41,6 +41,11 @@ void Object::removeCollider(AABBCollider* collider)
 }
 void Object::update(float dt)
 {
+	while (!_coroutines.empty())
+	{
+		_coroutines.front().resume();
+		_coroutines.pop();
+	}
 	for (Component* comp : _components)
 		if (comp->enabled())
 			comp->update(dt);
@@ -102,6 +107,10 @@ void Object::active(bool flag)
 bool Object::operator==(const Object& other)
 {
 	return _id == other._id;
+}
+void Object::push(std::coroutine_handle<CoPolicy> h)
+{
+	_coroutines.push(h);
 }
 #pragma endregion
 

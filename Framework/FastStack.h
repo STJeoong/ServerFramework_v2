@@ -7,9 +7,9 @@ public:
 	FastStack(int capacity = 1000);
 	~FastStack();
 	FastStack(const FastStack& other);
-	FastStack(FastStack&& other);
+	FastStack(FastStack&& other) noexcept;
 	FastStack& operator=(const FastStack& other);
-	FastStack& operator=(FastStack&& other);
+	FastStack& operator=(FastStack&& other) noexcept;
 	void push(T&& val);
 	void push(const T& val);
 	void pop();
@@ -42,7 +42,7 @@ inline FastStack<T>::FastStack(const FastStack<T>& other) : _capacity(other._cap
 		_arr[i] = other._arr[i];
 }
 template<typename T>
-inline FastStack<T>::FastStack(FastStack<T>&& other) : _arr(other._arr), _capacity(other._capacity), _last(other._last)
+inline FastStack<T>::FastStack(FastStack<T>&& other) noexcept : _arr(other._arr), _capacity(other._capacity), _last(other._last)
 {
 	other._arr = nullptr;
 	other._capacity = 0;
@@ -60,7 +60,7 @@ inline FastStack<T>& FastStack<T>::operator=(const FastStack<T>& other)
 	return *this;
 }
 template<typename T>
-inline FastStack<T>& FastStack<T>::operator=(FastStack<T>&& other)
+inline FastStack<T>& FastStack<T>::operator=(FastStack<T>&& other) noexcept
 {
 	delete[] _arr;
 	_capacity = other._capacity;

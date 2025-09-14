@@ -8,9 +8,9 @@ public:
 	FastMaxHeap(int capacity = 1000);
 	~FastMaxHeap();
 	FastMaxHeap(const FastMaxHeap& other);
-	FastMaxHeap(FastMaxHeap&& other);
+	FastMaxHeap(FastMaxHeap&& other) noexcept;
 	FastMaxHeap& operator=(const FastMaxHeap& other);
-	FastMaxHeap& operator=(FastMaxHeap&& other);
+	FastMaxHeap& operator=(FastMaxHeap&& other) noexcept;
 	void push(T&& val);
 	void push(const T& val);
 	void pop();
@@ -43,7 +43,7 @@ inline FastMaxHeap<T>::FastMaxHeap(const FastMaxHeap<T>& other) : _capacity(othe
 		_arr[i] = other._arr[i];
 }
 template<typename T>
-inline FastMaxHeap<T>::FastMaxHeap(FastMaxHeap<T>&& other) : _arr(other._arr), _capacity(other._capacity), _last(other._last)
+inline FastMaxHeap<T>::FastMaxHeap(FastMaxHeap<T>&& other) noexcept : _arr(other._arr), _capacity(other._capacity), _last(other._last)
 {
 	other._arr = nullptr;
 	other._capacity = other._last = 0;
@@ -60,7 +60,7 @@ inline FastMaxHeap<T>& FastMaxHeap<T>::operator=(const FastMaxHeap<T>& other)
 	return *this;
 }
 template<typename T>
-inline FastMaxHeap<T>& FastMaxHeap<T>::operator=(FastMaxHeap<T>&& other)
+inline FastMaxHeap<T>& FastMaxHeap<T>::operator=(FastMaxHeap<T>&& other) noexcept
 {
 	delete[] _arr;
 	_capacity = other._capacity;

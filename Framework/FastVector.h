@@ -18,9 +18,9 @@ public:
 	FastVector(int capacity = 1000);
 	~FastVector();
 	FastVector(const FastVector& other);
-	FastVector(FastVector&& other);
+	FastVector(FastVector&& other) noexcept;
 	FastVector& operator=(const FastVector& other);
-	FastVector& operator=(FastVector&& other);
+	FastVector& operator=(FastVector&& other) noexcept;
 	void push_back(T&& val);
 	void push_back(const T& val);
 	void insert(int at, T&& val);
@@ -78,7 +78,7 @@ inline FastVector<T>::FastVector(const FastVector<T>& other) : _capacity(other._
 		_arr[i] = other._arr[i];
 }
 template<typename T>
-inline FastVector<T>::FastVector(FastVector<T>&& other) : _arr(other._arr), _capacity(other._capacity), _size(other._size)
+inline FastVector<T>::FastVector(FastVector<T>&& other) noexcept : _arr(other._arr), _capacity(other._capacity), _size(other._size)
 {
 	other._arr = nullptr;
 	other._capacity = other._size = 0;
@@ -95,7 +95,7 @@ inline FastVector<T>& FastVector<T>::operator=(const FastVector<T>& other)
 	return *this;
 }
 template<typename T>
-inline FastVector<T>& FastVector<T>::operator=(FastVector<T>&& other)
+inline FastVector<T>& FastVector<T>::operator=(FastVector<T>&& other) noexcept
 {
 	delete[] _arr;
 	_capacity = other._capacity;

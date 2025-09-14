@@ -33,6 +33,9 @@
     <Filter Include="소스 파일\Map">
       <UniqueIdentifier>{698c07e1-6f45-402d-a3d7-bc63eb2cc9e9}</UniqueIdentifier>
     </Filter>
+    <Filter Include="소스 파일\Coroutine">
+      <UniqueIdentifier>{92349bf3-d22d-4429-b97b-e5928fb05389}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TJF.cpp">
@@ -207,6 +210,9 @@
     </ClInclude>
     <ClInclude Include="LayerFilter.h">
       <Filter>소스 파일\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="TJFCoroutine.h">
+      <Filter>소스 파일\Coroutine</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
